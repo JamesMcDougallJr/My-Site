@@ -5,7 +5,7 @@ export const siteConfig = {
   name: 'James McDougall',
   title: 'James McDougall',
   description:
-    'James McDougall is a software engineer in the defense industry, building AI-powered solutions in Utah. Helping businesses integrate AI into their workflows and preparing students with skills at the intersection of language, history, and technology.',
+    'James McDougall is a software engineer building AI for mining at Realm Alliance. Helping businesses integrate AI into their workflows and preparing students with skills at the intersection of language, history, and technology.',
   url: baseUrl,
   location: {
     city: 'Salt Lake City',
@@ -28,7 +28,7 @@ export const defaultMetadata: Metadata = {
   openGraph: {
     title: siteConfig.name,
     description:
-      'Software engineer building AI for defense, business, and education in Utah.',
+      'Software engineer building AI for mining, business, and education.',
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: 'en_US',

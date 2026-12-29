@@ -11,6 +11,9 @@ const navItems = {
   '/': {
     name: 'home',
   },
+  '/work': {
+    name: 'work',
+  },
   '/blog': {
     name: 'blog',
   },
@@ -72,14 +75,14 @@ export function Navbar(): JSX.Element {
   }
 
   return (
-    <aside className="-ml-[8px] mb-16 tracking-tight">
+    <aside className="-ml-[8px] mb-16 tracking-tight print:hidden">
       <div className="lg:sticky lg:top-20">
         <nav
           className="flex flex-row items-center justify-between px-4 py-3 rounded-lg bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-700 shadow-sm"
           id="nav"
           aria-label="Main navigation"
         >
-          <div className="flex flex-row items-center space-x-0" role="list">
+          <div className="flex flex-row flex-wrap items-center" role="list">
             <Link
               href="/"
               className="mr-2 p-1 transition-all duration-200 flame-glow hover:scale-110"

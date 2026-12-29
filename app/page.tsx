@@ -1,6 +1,7 @@
 import { BlogPosts } from 'app/components/posts'
 import { Suspense } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { LoadingSpinner } from './components/loading-spinner'
 import { siteConfig } from './lib/seo'
 import { baseUrl } from './sitemap'
@@ -18,12 +19,14 @@ export default function Page(): JSX.Element {
             name: siteConfig.name,
             url: baseUrl,
             jobTitle: 'Software Engineer & AI Builder',
-            description: `Software engineer in the defense industry building AI-powered solutions in ${siteConfig.location.region}. Helping businesses integrate AI and preparing students at the intersection of language, history, and technology.`,
+            description: siteConfig.description,
+            worksFor: { '@type': 'Organization', name: 'Realm Alliance' },
             sameAs: [siteConfig.social.linkedin, siteConfig.social.github],
             knowsAbout: [
               'Software Engineering',
               'Artificial Intelligence',
-              'Defense Technology',
+              'Computer Vision',
+              'AI Evaluation',
               'Web Development',
               'Education',
             ],
@@ -49,15 +52,34 @@ export default function Page(): JSX.Element {
           James McDougall
         </h1>
         <p className="text-xl font-medium text-slate-700 dark:text-slate-300 mb-4">
-          Building AI for Defense, Business & Education
+          Building AI for mining at Realm Alliance
         </p>
         <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-          I&apos;m a software engineer in the defense industry building
-          AI-powered solutions. Beyond my work in defense, I help small
-          businesses integrate AI into their workflows in practical ways, and
-          tutor students in computer science, history, and English—developing
-          well-rounded critical thinkers ready to make an impact.
+          I&apos;m a software engineer working on vision models that watch
+          conveyor belts at mine sites, and on the evals that tell us whether
+          they catch the rare problem that matters. Before that I built secure
+          LLM tooling and real-time maps at GA Intelligence.
         </p>
+        <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl mt-4">
+          On the side, I help small businesses put AI to practical use and tutor
+          students in computer science, history, and English.
+        </p>
+        <div className="flex flex-wrap gap-3 mt-6 text-sm font-medium">
+          <Link
+            href="/work"
+            className="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+          >
+            See my work
+          </Link>
+          <a
+            href={siteConfig.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+          >
+            LinkedIn
+          </a>
+        </div>
       </section>
 
       {/* Service Cards */}

@@ -1,14 +1,15 @@
 ## Home (/)
 
 # James McDougall
-Building AI for Defense, Business & Education
-I'm a software engineer in the defense industry building AI-powered solutions. Beyond my work in defense, I help small businesses integrate AI into their workflows in practical ways, and tutor students in computer science, history, and English—developing well-rounded critical thinkers ready to make an impact.
+Building AI for mining at Realm Alliance
+I'm a software engineer working on vision models that watch conveyor belts at mine sites, and on the evals that tell us whether they catch the rare problem that matters. Before that I built secure LLM tooling and real-time maps at GA Intelligence.
+On the side, I help small businesses put AI to practical use and tutor students in computer science, history, and English.
+See my work (/work)LinkedIn (https://www.linkedin.com/in/james-mcdouga/)
 AI for BusinessPractical AI integration for small businessesBook a call → (https://calendly.com/jamesimcdougalljr/30min)TutoringComputer Science, History & EnglishLearn more → (/tutoring)
 ## Recent Posts
-ENABLE WEBCAM
 Jan 23, 2026This Past Century: ThesesTheses are just guesses with extra stepsRead more → (/blog/this-past-century-theses)
-Jan 22, 2026This Past Century: IntroIntroduction to why I'm starting this periodical.Read more → (/blog/this-past-century-intro)
-Jan 22, 2026Getting Started with Sanity CMSAn introduction to powering this blog with Sanity CMS, covering why it was chosen and what comes next.Read more → (/blog/getting-started-with-sanity-cms)
+Jan 23, 2026This Past Century: IntroIntroduction to why I'm starting this periodical.Read more → (/blog/this-past-century-intro)
+Jan 23, 2026Getting Started with Sanity CMSAn introduction to powering this blog with Sanity CMS, covering why it was chosen and what comes next.Read more → (/blog/getting-started-with-sanity-cms)
 
 ## Tutoring (/tutoring)
 
@@ -16,7 +17,7 @@ Jan 22, 2026Getting Started with Sanity CMSAn introduction to powering this blog
 I offer one-on-one and group tutoring sessions in Computer Science, History, and English for students from middle school through college. My approach is grounded in clear expectations and rigorous standards—not lowering the bar, but giving students the support they need to meet it.
 Whether you're mastering programming fundamentals, analyzing historical events, or crafting compelling essays, I focus on developing the critical thinking and discipline that transfer across every area of life. In an era where AI is reshaping how we work and learn, students need to understand these tools thoughtfully—not just how to use them, but when to use them, and how to wield them responsibly. My goal is to prepare students to engage with the world as capable, ethical citizens who can make a meaningful impact.
 ## Meet Your Tutor
-I'm James, a software engineer working in defense and AI. I bring real-world technical experience to every session, helping students connect what they're learning to how it's actually used in industry.
+I'm James, a software engineer building AI for the mining industry. I bring real-world technical experience to every session, helping students connect what they're learning to how it's actually used in industry.
 ## Computer Science
 Build a strong foundation in programming and software development. I focus on practical, hands-on learning with real-world projects.
 ### Topics Covered
@@ -48,7 +49,7 @@ Book a Session (https://calendly.com/jamesimcdougalljr/30min)
 ## Projects (/projects)
 
 # Projects
-SmollamaActiveDistributed LLM coordination for resource-constrained devicesPythonFastAPISQLiteOllamaVector Embeddings+4 moreExplore → (/projects/smollama)
+SmollamaActiveDistributed LLM coordination for resource-constrained devicesPythonFastAPISQLiteOllamaVector Embeddings+4 moreExplore → (/projects/smollama)Historical MapActiveInteractive dark-themed map exploring historical sites and markers across UtahTypeScriptNext.jsOpenLayersStadia MapsVercelExplore → (/projects/historical-map)Webcam Object DetectionActiveReal-time object detection running client-side on your webcam feedTypeScriptReactNext.jsMediaPipe Tasks VisionEfficientDet Lite0Explore → (/projects/webcam-object-detection)
 
 ## Smollama | James McDougall (/projects/smollama)
 
@@ -81,6 +82,52 @@ MQTTCRDTsRaspberry Pi
 ### Testing
 pytest
 
+## Historical Map | James McDougall (/projects/historical-map)
+
+# Historical Map
+Active
+Interactive dark-themed map exploring historical sites and markers across Utah
+View on GitHub (https://github.com/JamesMcDougallJr/historical-map)View Live Demo (https://historical-map-omega.vercel.app/map)
+## Overview
+Historical Map is an interactive web map built with OpenLayers for exploring historical points of interest. It renders a dark-themed base layer from Stadia Maps with a vector layer of markers, letting visitors pan and zoom around Utah to discover the history behind specific locations.
+## Key Features
+### Interactive Map
+Pan and zoom across a dark-themed OpenLayers map centered on Utah.
+### Historical Markers
+Vector layer of markers highlighting historical sites and points of interest.
+### Dark Tile Theme
+Stadia Maps dark tiles for a clean, legible map that fits a dark UI.
+## Tech Stack
+### Core
+TypeScriptNext.jsOpenLayers
+### Infrastructure
+Stadia MapsVercel
+
+## Webcam Object Detection | James McDougall (/projects/webcam-object-detection)
+
+# Webcam Object Detection
+Active
+Real-time object detection running client-side on your webcam feed
+View on GitHub (https://github.com/JamesMcDougallJr/portfolio-starter-kit)
+## Overview
+Webcam Object Detection is a browser-based demo that runs real-time object detection on a live webcam feed using MediaPipe Tasks Vision and an EfficientDet Lite0 model. All inference happens client-side, with GPU acceleration used when available, and detected objects are drawn as bounding box overlays directly on the video.
+## Key Features
+### Live Webcam Feed
+Captures video directly from the browser and streams it through the detector.
+### Real-Time Detection
+Runs the EfficientDet Lite0 model on each frame to detect and classify objects.
+### Bounding Box Overlays
+Draws labeled bounding boxes over detected objects directly on the video element.
+### GPU Acceleration
+Uses GPU delegation when available for faster, smoother inference.
+## Tech Stack
+### Core
+TypeScriptReactNext.js
+### AI & ML
+MediaPipe Tasks VisionEfficientDet Lite0
+## Live Demo
+ENABLE WEBCAM
+
 ## This Past Century: Theses | James McDougall (/blog/this-past-century-theses)
 
 # This Past Century: Theses
@@ -95,7 +142,7 @@ So that's the theory. It might evolve as a I do more research. I'm going to focu
 ## This Past Century: Intro | James McDougall (/blog/this-past-century-intro)
 
 # This Past Century: Intro
-January 22, 2026
+January 23, 2026
 One of the first things I did when I got my first iPod touch was pull up the podcast app. At that point in my life (early teens), I was held back from what I now consider my "true self" by social anxiety and awkwardness. I kept to myself, because I was afraid of being embarrassed or ostracized. I realize now that a lot of it was in my own head... but eh, who cares about that. The point is this: I isolated myself, and podcasts were my safe space.
 Specifically, history podcasts... Maybe other teenagers employ other methods of finding comfort, but the soothing noises of Mike Duncan's "History of Rome" or Dan Carlin's "Hardcore History" put me to sleep most nights for a while there. As a result I came into high school knowing an awful lot about specific historical facts and trends. I was really annoying to my high school history teachers.
 Fast forward 10ish years, and I'm a software engineer. I think there are a lot of things to learn between history and engineering, mostly related to understanding trends and how dynamic, unpredictable forces actually produce outcomes quite predictably.
@@ -108,7 +155,7 @@ James
 ## Getting Started with Sanity CMS | James McDougall (/blog/getting-started-with-sanity-cms)
 
 # Getting Started with Sanity CMS
-January 22, 2026
+January 23, 2026
 # Getting Started with Sanity CMS
 This blog is now powered by Sanity CMS, a modern headless content management system that provides a great authoring experience.
 ## Why Sanity?

@@ -48,7 +48,7 @@ function SmallFlame() {
 
 export default function Footer() {
   return (
-    <footer className="mb-16 mt-16 pt-8 border-t border-slate-200 dark:border-slate-700">
+    <footer className="print:hidden mb-16 mt-16 pt-8 border-t border-slate-200 dark:border-slate-700">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-500">
