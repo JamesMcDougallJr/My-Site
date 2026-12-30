@@ -1,65 +1,23 @@
 import Image from 'next/image'
+import {
+  getSanityRentals,
+  mergeRentals,
+  type Rental,
+} from '../../sanity/lib/rentals'
+import { localRentals } from './listings'
 
-// Details and photos come from the Zumper listing; the CTA links to Zillow.
-const property = {
-  name: 'Liberty Wells Bungalow',
-  tagline: '2 bed · 2 bath house for rent',
-  location: 'Central City–Liberty Wells, Salt Lake City',
-  rent: '$2,495/month',
-  availability: 'Available December 16, 2026',
-  description: [
-    'A classic brick-and-stucco bungalow in Central City–Liberty Wells, a few minutes from downtown Salt Lake City. Inside you’ll find hardwood floors, a living room built around a stone fireplace with built-in shelving, and a kitchen with granite counters.',
-    'Out back is a fenced yard with a large deck and pergola. Solar panels, in-home laundry, and air conditioning keep it comfortable year-round, and the State St / Hampton Ave bus stop is just around the corner.',
-  ],
-  bookingUrl:
-    'https://www.zillow.com/homedetails/151-E-Hampton-Ave-S-Salt-Lake-City-UT-84111/2071443884_zpid/?view=public',
-  details: [
-    { label: 'Bedrooms', value: '2' },
-    { label: 'Baths', value: '2' },
-    { label: 'Sq ft', value: '1,263' },
-  ],
-  amenities: [
-    'Solar panels',
-    'In-home washer & dryer',
-    'Air conditioning',
-    'Fenced backyard',
-    'Deck with pergola',
-    'Assigned parking',
-  ],
-  terms: [
-    '12-month lease standard (12–24 months preferred)',
-    '$2,500 security deposit',
-    'Renters insurance required',
-    'Pets considered case by case: $500 refundable deposit, $25/month per pet',
-  ],
-  photos: [
-    {
-      src: '/rental/photo-1.jpg',
-      alt: 'Front of the bungalow with a covered brick porch',
-    },
-    {
-      src: '/rental/photo-5.jpg',
-      alt: 'Living room with a stone fireplace and built-in shelves',
-    },
-    {
-      src: '/rental/photo-6.jpg',
-      alt: 'Back deck with pergola and fenced yard',
-    },
-    { src: '/rental/photo-3.jpg', alt: 'Kitchen with granite counters' },
-    { src: '/rental/photo-2.jpg', alt: 'Bedroom with a ceiling fan' },
-    { src: '/rental/photo-4.jpg', alt: 'Bathroom with a tiled walk-in shower' },
-  ],
-}
+// Pick up listing changes made in Sanity Studio without a redeploy.
+export const revalidate = 300
 
 export const metadata = {
-  title: property.name,
-  description: `${property.tagline} in ${property.location}. ${property.rent}.`,
+  title: 'Rentals',
+  description: 'Homes for rent in the Salt Lake City area.',
 }
 
-function BookButton() {
+function BookButton({ href }: { href: string }) {
   return (
     <a
-      href={property.bookingUrl}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-block px-6 py-3 bg-primary-color hover:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg transition-colors duration-200 font-medium shadow-md hover:shadow-lg"
@@ -72,9 +30,9 @@ function BookButton() {
 function ListCard({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg p-6 shadow-sm">
-      <h2 className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-500 mb-3">
+      <h3 className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-500 mb-3">
         {title}
-      </h2>
+      </h3>
       <ul className="space-y-1">
         {items.map((item) => (
           <li
@@ -90,56 +48,77 @@ function ListCard({ title, items }: { title: string; items: string[] }) {
   )
 }
 
-export default function Page() {
-  const [heroPhoto, ...morePhotos] = property.photos
+function detailsLine(rental: Rental) {
+  return rental.details
+    .map(({ label, value }) => `${value} ${label.toLowerCase()}`)
+    .join(' · ')
+}
+
+function Listing({ rental, priority }: { rental: Rental; priority: boolean }) {
+  const [heroPhoto, ...morePhotos] = rental.photos
 
   return (
-    <section>
-      <h1 className="font-semibold text-3xl mb-2 tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-        {property.name}
-      </h1>
-      <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
-        {property.location}
-      </p>
+    <article id={rental.slug} className="scroll-mt-8">
+      <h2 className="font-semibold text-2xl mb-1 tracking-tight text-slate-900 dark:text-slate-100">
+        {rental.name}
+      </h2>
+      {rental.location && (
+        <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
+          {rental.location}
+        </p>
+      )}
 
       {heroPhoto && (
         <Image
           src={heroPhoto.src}
           alt={heroPhoto.alt}
-          width={1280}
-          height={960}
+          width={heroPhoto.width ?? 1280}
+          height={heroPhoto.height ?? 960}
+          sizes="(max-width: 768px) 100vw, 672px"
           className="w-full h-auto rounded-xl border border-slate-200 dark:border-slate-700 mb-8"
-          priority
+          priority={priority}
         />
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50">
         <div>
-          <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            {property.rent}
-          </p>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            {property.details
-              .map(({ label, value }) => `${value} ${label.toLowerCase()}`)
-              .join(' · ')}
-          </p>
-          <p className="text-sm text-slate-500 dark:text-slate-500 mt-1">
-            {property.availability}
-          </p>
+          {rental.rent && (
+            <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+              {rental.rent}
+            </p>
+          )}
+          {rental.details.length > 0 && (
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              {detailsLine(rental)}
+            </p>
+          )}
+          {rental.availability && (
+            <p className="text-sm text-slate-500 dark:text-slate-500 mt-1">
+              {rental.availability}
+            </p>
+          )}
         </div>
-        <BookButton />
+        {rental.bookingUrl && <BookButton href={rental.bookingUrl} />}
       </div>
 
-      <div className="text-slate-600 dark:text-slate-400 mb-8 max-w-2xl space-y-4">
-        {property.description.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
+      {rental.description.length > 0 && (
+        <div className="text-slate-600 dark:text-slate-400 mb-8 max-w-2xl space-y-4">
+          {rental.description.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      )}
 
-      <div className="grid gap-6 md:grid-cols-2 mb-10">
-        <ListCard title="Amenities" items={property.amenities} />
-        <ListCard title="Lease Terms" items={property.terms} />
-      </div>
+      {(rental.amenities.length > 0 || rental.terms.length > 0) && (
+        <div className="grid gap-6 md:grid-cols-2 mb-10">
+          {rental.amenities.length > 0 && (
+            <ListCard title="Amenities" items={rental.amenities} />
+          )}
+          {rental.terms.length > 0 && (
+            <ListCard title="Lease Terms" items={rental.terms} />
+          )}
+        </div>
+      )}
 
       {morePhotos.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2 mb-10">
@@ -150,21 +129,130 @@ export default function Page() {
               alt={photo.alt}
               width={640}
               height={480}
+              sizes="(max-width: 640px) 100vw, 336px"
               className="w-full aspect-[4/3] object-cover rounded-lg border border-slate-200 dark:border-slate-700"
             />
           ))}
         </div>
       )}
 
-      <div className="text-center py-8 border-t border-slate-200 dark:border-slate-700">
-        <h2 className="text-lg font-medium text-slate-900 dark:text-slate-100 mb-3">
-          Interested?
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm">
-          Tours are 30 minutes and booked in advance.
+      {rental.bookingUrl && (
+        <div className="text-center py-8 border-t border-slate-200 dark:border-slate-700">
+          <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 mb-3">
+            Interested?
+          </h3>
+          <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm">
+            Tours are 30 minutes and booked in advance.
+          </p>
+          <BookButton href={rental.bookingUrl} />
+        </div>
+      )}
+    </article>
+  )
+}
+
+function PastListing({ rental }: { rental: Rental }) {
+  const photo = rental.photos[0]
+  const summary = [
+    rental.rent,
+    rental.details.length > 0 && detailsLine(rental),
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
+  return (
+    <li
+      id={rental.slug}
+      className="flex gap-4 items-center p-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50"
+    >
+      {photo && (
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={160}
+          height={120}
+          className="w-24 h-18 aspect-[4/3] object-cover rounded-md opacity-80 flex-shrink-0"
+        />
+      )}
+      <div className="min-w-0">
+        <p className="font-medium text-slate-900 dark:text-slate-100">
+          {rental.name}
         </p>
-        <BookButton />
+        {rental.location && (
+          <p className="text-sm text-slate-500 dark:text-slate-400">
+            {rental.location}
+          </p>
+        )}
+        {summary && (
+          <p className="text-sm text-slate-500 dark:text-slate-500">
+            {summary}
+          </p>
+        )}
+        <p className="text-xs uppercase tracking-wider text-slate-500 mt-1">
+          {rental.availability || 'No longer available'}
+        </p>
       </div>
+    </li>
+  )
+}
+
+export default async function Page() {
+  const rentals = mergeRentals(localRentals, await getSanityRentals())
+  const available = rentals.filter((rental) => rental.available)
+  const unavailable = rentals.filter((rental) => !rental.available)
+
+  return (
+    <section>
+      <h1 className="font-semibold text-3xl mb-2 tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+        Rentals
+      </h1>
+      <p className="text-slate-500 dark:text-slate-400 text-sm mb-8">
+        {available.length > 0
+          ? `${available.length} ${available.length === 1 ? 'home' : 'homes'} available in the Salt Lake City area.`
+          : 'Nothing is available right now. Check back soon.'}
+      </p>
+
+      {available.length > 1 && (
+        <nav
+          aria-label="Available rentals"
+          className="flex flex-wrap gap-2 mb-10"
+        >
+          {available.map((rental) => (
+            <a
+              key={rental.slug}
+              href={`#${rental.slug}`}
+              className="text-sm px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-primary-color hover:text-primary-color transition-colors"
+            >
+              {rental.name}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <div className="space-y-16">
+        {available.map((rental, index) => (
+          <Listing key={rental.slug} rental={rental} priority={index === 0} />
+        ))}
+      </div>
+
+      {unavailable.length > 0 && (
+        <details className="group mt-12 border-t border-slate-200 dark:border-slate-700 pt-6">
+          <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100">
+            <span>No longer available ({unavailable.length})</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 group-open:rotate-180"
+            >
+              ▾
+            </span>
+          </summary>
+          <ul className="mt-4 space-y-3">
+            {unavailable.map((rental) => (
+              <PastListing key={rental.slug} rental={rental} />
+            ))}
+          </ul>
+        </details>
+      )}
     </section>
   )
 }
