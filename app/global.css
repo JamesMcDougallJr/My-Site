@@ -408,3 +408,58 @@ button:focus-visible {
   }
 }
 
+
+/* Print: /work doubles as a resume, so force dark-on-white in either theme */
+@media print {
+  body {
+    margin: 0;
+    background: #ffffff !important;
+  }
+
+  .resume,
+  .resume * {
+    color: #0f172a !important;
+  }
+
+  /* Gradient text prints as blank when backgrounds are off */
+  .resume h1 {
+    background: none !important;
+  }
+
+  .resume {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  .resume h1 {
+    font-size: 20pt;
+    margin-bottom: 4pt;
+  }
+
+  .resume h2 {
+    font-size: 13pt;
+    margin-bottom: 6pt;
+    break-after: avoid;
+  }
+
+  .resume h3 {
+    font-size: 11pt;
+    break-after: avoid;
+  }
+
+  .resume header,
+  .resume section {
+    margin-bottom: 12pt;
+  }
+
+  .resume ol > li {
+    padding-left: 0;
+    border-left: 0;
+    margin-top: 10pt;
+  }
+
+  .resume li {
+    margin-top: 2pt;
+    break-inside: avoid;
+  }
+}

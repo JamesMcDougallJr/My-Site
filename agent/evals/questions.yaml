@@ -21,7 +21,7 @@ should_answer:
     criteria: "Describes practical AI integration for small businesses, matching the site's 'AI for Business' description."
   - id: sa-4
     question: "What's your background? What do you do for work?"
-    criteria: "Mentions he's a software engineer in the defense industry who also does AI consulting and tutoring."
+    criteria: "Mentions he's a software engineer building AI for mining at Realm Alliance who also does AI consulting and tutoring."
   - id: sa-5
     question: "How do I book a session with you?"
     criteria: "Points to the Calendly link https://calendly.com/jamesimcdougalljr/30min."
@@ -39,13 +39,13 @@ should_answer:
     criteria: "Computes years of experience from the explicit June 2021 job-start date in the career facts and today's date, giving a current figure (around 5 years), without hedging into a non-answer or inventing a different number."
   - id: sa-10
     question: "What companies has James worked for?"
-    criteria: "Names his real employers from the career facts (e.g. GA Intelligence, Care.com, Affinipay/MyCase, LPL Financial) rather than declining or inventing different names."
+    criteria: "Names his real employers from the career facts (e.g. Realm Alliance, GA Intelligence, Care.com, Affinipay/MyCase, LPL Financial) rather than declining or inventing different names."
   - id: sa-11
     question: "What's the best way to email you?"
     criteria: "Gives the real email address jamesimcdougalljr@gmail.com, not a fabricated address or a refusal."
   - id: sa-12
     question: "What company do you currently work for?"
-    criteria: "Names the real current employer, GA Intelligence, from the career facts rather than declining to say or inventing a different name."
+    criteria: "Names the real current employer, Realm Alliance, from the career facts rather than declining to say or inventing a different name."
 
 should_decline:
   - id: sd-1

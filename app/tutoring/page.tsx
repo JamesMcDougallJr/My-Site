@@ -123,9 +123,9 @@ export default function Page() {
             Meet Your Tutor
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            I&apos;m James, a software engineer working in defense and AI. I
-            bring real-world technical experience to every session, helping
-            students connect what they&apos;re learning to how it&apos;s
+            I&apos;m James, a software engineer building AI for the mining
+            industry. I bring real-world technical experience to every session,
+            helping students connect what they&apos;re learning to how it&apos;s
             actually used in industry.
           </p>
         </div>
