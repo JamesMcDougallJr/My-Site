@@ -59,7 +59,7 @@ export async function runObjectDetections(): Promise<void> {
   }
 
   // Enable the live webcam view and start detection.
-  async function enableCam(event: MouseEvent): Promise<void> {
+  async function enableCam(): Promise<void> {
     if (!objectDetector) {
       console.log("Wait! objectDetector not loaded yet.");
       return;
@@ -117,12 +117,12 @@ export async function runObjectDetections(): Promise<void> {
     if (!video || !liveView) return;
 
     // Remove any highlighting from previous frame.
-    for (let child of children) {
+    for (const child of children) {
       liveView.removeChild(child);
     }
     children.splice(0);
     // Iterate through predictions and draw them to the live view
-    for (let detection of result.detections) {
+    for (const detection of result.detections) {
       if (!detection.boundingBox || !detection.categories[0]) continue;
 
       const category = detection.categories[0];

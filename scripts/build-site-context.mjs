@@ -18,6 +18,8 @@
  */
 
 import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { createRequire } from 'node:module'
 
 const PORT = process.env.CONTEXT_BUILD_PORT || 39217
 const SITE_ORIGIN = `http://localhost:${PORT}`
@@ -38,10 +40,33 @@ function runToCompletion(cmd, args) {
 }
 
 function startServer() {
-  const child = spawn('npx', ['next', 'start', '-p', String(PORT)], {
-    stdio: ['ignore', 'pipe', 'pipe'],
+  // Run Next's CLI directly rather than through npx: killing npx leaves the
+  // server it launched running, which then keeps this script from exiting.
+  const nextBin = createRequire(import.meta.url).resolve('next/dist/bin/next')
+  return spawn(process.execPath, [nextBin, 'start', '-p', String(PORT)], {
+    stdio: ['ignore', 'ignore', 'inherit'],
   })
-  return child
+}
+
+async function stopServer(child, timeoutMs = 5000) {
+  if (child.exitCode !== null || child.signalCode !== null) return
+  const exited = once(child, 'exit')
+  child.kill()
+  const forceKill = setTimeout(() => child.kill('SIGKILL'), timeoutMs)
+  await exited
+  clearTimeout(forceKill)
+}
+
+async function assertPortIsFree() {
+  try {
+    await fetch(SITE_ORIGIN)
+  } catch {
+    return
+  }
+  throw new Error(
+    `Port ${PORT} is already in use, possibly by a server left over from an earlier run. ` +
+      `Stop it, or set CONTEXT_BUILD_PORT to another port.`
+  )
 }
 
 async function waitForServer(child, timeoutMs = 30000) {
@@ -188,6 +213,8 @@ async function discoverBlogSlugs() {
 }
 
 async function main() {
+  await assertPortIsFree()
+
   console.log('Building production bundle...')
   await runToCompletion('npx', ['next', 'build'])
 
@@ -197,7 +224,7 @@ async function main() {
     await waitForServer(server)
     await extractAndWrite()
   } finally {
-    server.kill()
+    await stopServer(server)
   }
 }
 
@@ -230,11 +257,10 @@ async function extractAndWrite() {
   const approxTokens = Math.ceil(doc.length / CHARS_PER_TOKEN)
 
   if (approxTokens > TOKEN_LIMIT) {
-    console.error(
+    throw new Error(
       `site-context.md would be ~${approxTokens} tokens, over the ${TOKEN_LIMIT}-token fixed-context limit. ` +
         `Stopping without writing output — this needs a design decision (trim content or revisit the fixed-context approach), not a silent truncation.`
     )
-    process.exit(1)
   }
 
   const fs = await import('node:fs/promises')
