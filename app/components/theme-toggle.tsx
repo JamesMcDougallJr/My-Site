@@ -7,6 +7,8 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
+  // Runs once after hydration, which is the only point the theme is known.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), [])
 
   // Prevent hydration mismatch by not rendering until mounted

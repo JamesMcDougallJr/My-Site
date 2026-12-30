@@ -20,9 +20,9 @@ This guide explains how to deploy this Next.js portfolio site to Vercel.
 
 2. **Configure Project**
    - **Framework Preset**: Next.js (auto-detected)
-   - **Build Command**: `pnpm build` (auto-detected from package.json)
+   - **Build Command**: `npm run build` (auto-detected from package.json)
    - **Output Directory**: `.next` (default)
-   - **Install Command**: `pnpm install` (auto-detected)
+   - **Install Command**: `npm install` (auto-detected from `package-lock.json`)
 
 3. **Update Base URL**
    - After deployment, note your production URL (e.g., `your-site.vercel.app`)
@@ -71,7 +71,13 @@ Once connected, Vercel automatically deploys:
 
 ## Environment Variables
 
-This project doesn't currently use environment variables. If you add any in the future:
+| Variable | Needed for |
+| --- | --- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Loading blog posts from Sanity. Without it the site builds, but the blog is empty. |
+| `NEXT_PUBLIC_SANITY_DATASET` | The Sanity dataset. Defaults to `production`. |
+| `NEXT_PUBLIC_ENABLE_CHAT_AGENT` | Optional. `true` shows the Q&A chat, which only works with the local agent. Leave it unset in production. |
+
+To add or change one:
 
 1. Go to Project Settings → Environment Variables
 2. Add variables for Production, Preview, and/or Development
@@ -79,13 +85,14 @@ This project doesn't currently use environment variables. If you add any in the 
 
 ## Build Settings
 
-Vercel auto-detects these settings from `package.json`:
+Vercel auto-detects these settings from the repository:
 
-- **Package Manager**: pnpm
-- **Node.js Version**: Specified in `.nvmrc`
-- **Build Command**: `pnpm build`
-- **Dev Command**: `pnpm dev`
-- **Install Command**: `pnpm install`
+- **Package Manager**: npm (from `package-lock.json`)
+- **Build Command**: `npm run build`
+- **Dev Command**: `npm run dev`
+- **Install Command**: `npm install`
+
+The Node.js version is not auto-detected from `.nvmrc`. See [Wrong Node Version](#wrong-node-version).
 
 ## Post-Deployment Checklist
 
@@ -96,31 +103,32 @@ After your first deployment:
 - [ ] Test the RSS feed at `/rss`
 - [ ] Verify Open Graph images at `/og`
 - [ ] Check Vercel Analytics is working (if enabled)
-- [ ] Test all routes: `/`, `/blog`, `/map`
+- [ ] Test all routes: `/`, `/work`, `/projects`, `/blog`, `/tutoring`, `/rental`
 - [ ] Verify blog posts are rendering correctly
-- [ ] Test object detection demo (requires camera permissions)
+- [ ] Test the object detection demo at `/projects/webcam-object-detection` (requires camera permissions)
 
 ## Troubleshooting
 
 ### Build Fails with Type Errors
 
-The project has `strict: false` in `tsconfig.json`, but if you encounter type errors:
+TypeScript runs in strict mode, so type errors fail the build. To check locally:
 ```bash
-# Check types locally
-npx tsc --noEmit
+npm run type-check
 ```
 
-### pnpm Not Found
+### Wrong Package Manager
 
-Vercel should auto-detect pnpm from `pnpm-lock.yaml`. If it doesn't:
-1. Go to Project Settings → General
-2. Set "Package Manager" to "pnpm"
+Vercel picks npm because the repository has a `package-lock.json`. If it uses another one:
+1. Check that no `pnpm-lock.yaml`, `yarn.lock`, or `bun.lock` has been committed
+2. Check that the Install Command in the project's build settings is not overridden
 
 ### Wrong Node Version
 
-Vercel reads the Node.js version from `.nvmrc`. To update:
-1. Edit `.nvmrc` with desired version
-2. Commit and push
+Vercel does not read `.nvmrc`, which only covers local development and GitHub Actions. To change the version Vercel uses:
+1. Go to Project Settings → Build and Deployment → Node.js Version
+2. Pick a [supported version](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) and redeploy
+
+An `engines.node` value in `package.json` would override that setting.
 
 ### Sitemap Shows Wrong URLs
 

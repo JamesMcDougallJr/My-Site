@@ -99,7 +99,7 @@ export default function Page() {
           need to meet it.
         </p>
         <p>
-          Whether you're mastering programming fundamentals, analyzing
+          Whether you&apos;re mastering programming fundamentals, analyzing
           historical events, or crafting compelling essays, I focus on
           developing the critical thinking and discipline that transfer across
           every area of life. In an era where AI is reshaping how we work and

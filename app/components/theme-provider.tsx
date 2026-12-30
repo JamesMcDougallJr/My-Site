@@ -19,6 +19,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    // The saved theme is only readable in the browser, so apply it after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
     const stored = localStorage.getItem('theme-preference') as Theme | null
     if (stored && ['light', 'dark', 'system'].includes(stored)) {

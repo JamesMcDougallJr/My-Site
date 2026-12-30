@@ -60,6 +60,8 @@ export default function Error({ error, reset }: ErrorProps): JSX.Element {
         >
           Try again
         </button>
+        {/* A full page load clears the failed state, even when the error was on the home page. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/"
           className="inline-block px-6 py-3 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors duration-200 font-medium"
