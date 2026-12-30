@@ -4,8 +4,17 @@ Professional background. Generated from app/work/career.json by `npm run build:c
 
 **Realm Alliance** — Software Engineer
 October 2026 – present
-- Build vision-language model (VLM) detection for conveyor belts at mine sites
-- Build evals for rare events, where a miss is uncommon but costly
+- Build computer vision and VLM detection for conveyor belt damage and belt drift at active mine sites, with OpenCV sidecars for deterministic image processing alongside model inference
+- Design multi-tier LLM architectures that send work to fast, cheap tiers first and stronger tiers only when needed, so detection stays accurate without frontier-model cost on every frame
+- Build the evaluation system end to end: eval suites, synthetic test data for rare failure events, and false alarms from live use fed back in as new cases
+- Tune detection against F1 per failure type, balancing precision and recall instead of chasing accuracy alone, with thresholds adjusted to each site's conditions
+- Work directly with mine teams so alerts match what operators actually need
+- Curate the eval dataset itself: deduplicate near-identical cases, rebalance rare classes, and prune cases that no longer separate one model version from the next
+- Verify system invariants with fast-check property-based tests, so LLM-driven changes can't silently break alert deduplication, ordering, or state transitions
+- Use proof review for LLM-driven development: changes come with eval results, invariant checks, and diffs a reviewer can verify, rather than asking for trust
+- Run personal research agents that investigate technical questions, monitor sources, and produce briefings, looped with building agents so findings turn into scoped build tasks
+- Ship multiple PRs a day in a TypeScript, Prisma, and GraphQL stack, with eval and invariant checks gating what merges
+- Build internal eval tooling and automated code review to help a small team ship faster
 
 **GA Intelligence** — Software Engineer
 July 2025 – October 2026
@@ -43,10 +52,11 @@ UC San Diego — Bachelor of Science, Computer Engineering, minor in Business (2
 
 ## Skills
 
-- Languages: TypeScript, JavaScript, Ruby, Python, Java
-- Frameworks: React, Next.js, NestJS, Ruby on Rails, Spring Boot, Node, AngularJS
-- Tools/platforms: Ollama, AWS, Postgres, MySQL, Docker, Kubernetes, OpenSearch, Nx, MapLibre
-- Other: full-stack architecture design, domain-driven design, sprint planning
+- AI and evals: LLM and VLM systems, multi-tier LLM architectures, computer vision, OpenCV, eval suites and dataset design, F1 optimization, synthetic test data, fast-check property-based testing, MCP, embeddings, Ollama, self-hosted LLMs, Claude Code and Cursor workflows
+- Languages: TypeScript, JavaScript, Python, Ruby, Java
+- Frameworks: React, Next.js, NestJS, Node, Prisma, GraphQL, Ruby on Rails, Spring Boot, AngularJS
+- Platforms: AWS, Postgres, MySQL, Docker, Kubernetes, OpenSearch, Auth0, Vite, Rspack, Nx, MapLibre
+- Other: full-stack architecture, domain-driven design, federated modules, tech lead, sprint planning
 
 ## Other projects (not on the site's /projects page)
 

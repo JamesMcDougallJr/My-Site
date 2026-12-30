@@ -5,12 +5,22 @@
       "title": "Software Engineer",
       "start": "October 2026",
       "end": null,
-      "summary": "AI for mining.",
+      "summary": "Computer vision, LLMs, and evals for conveyor belt monitoring at mine sites.",
       "highlights": [
-        "Build vision-language model (VLM) detection for conveyor belts at mine sites",
-        "Build evals for rare events, where a miss is uncommon but costly"
+        "Build computer vision and VLM detection for conveyor belt damage and belt drift at active mine sites, with OpenCV sidecars for deterministic image processing alongside model inference",
+        "Design multi-tier LLM architectures that send work to fast, cheap tiers first and stronger tiers only when needed, so detection stays accurate without frontier-model cost on every frame",
+        "Build the evaluation system end to end: eval suites, synthetic test data for rare failure events, and false alarms from live use fed back in as new cases",
+        "Tune detection against F1 per failure type, balancing precision and recall instead of chasing accuracy alone, with thresholds adjusted to each site's conditions",
+        "Work directly with mine teams so alerts match what operators actually need"
       ],
-      "more": []
+      "more": [
+        "Curate the eval dataset itself: deduplicate near-identical cases, rebalance rare classes, and prune cases that no longer separate one model version from the next",
+        "Verify system invariants with fast-check property-based tests, so LLM-driven changes can't silently break alert deduplication, ordering, or state transitions",
+        "Use proof review for LLM-driven development: changes come with eval results, invariant checks, and diffs a reviewer can verify, rather than asking for trust",
+        "Run personal research agents that investigate technical questions, monitor sources, and produce briefings, looped with building agents so findings turn into scoped build tasks",
+        "Ship multiple PRs a day in a TypeScript, Prisma, and GraphQL stack, with eval and invariant checks gating what merges",
+        "Build internal eval tooling and automated code review to help a small team ship faster"
+      ]
     },
     {
       "company": "GA Intelligence",
@@ -81,8 +91,32 @@
   },
   "skills": [
     {
+      "label": "AI and evals",
+      "items": [
+        "LLM and VLM systems",
+        "multi-tier LLM architectures",
+        "computer vision",
+        "OpenCV",
+        "eval suites and dataset design",
+        "F1 optimization",
+        "synthetic test data",
+        "fast-check property-based testing",
+        "MCP",
+        "embeddings",
+        "Ollama",
+        "self-hosted LLMs",
+        "Claude Code and Cursor workflows"
+      ]
+    },
+    {
       "label": "Languages",
-      "items": ["TypeScript", "JavaScript", "Ruby", "Python", "Java"]
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Ruby",
+        "Java"
+      ]
     },
     {
       "label": "Frameworks",
@@ -90,22 +124,26 @@
         "React",
         "Next.js",
         "NestJS",
+        "Node",
+        "Prisma",
+        "GraphQL",
         "Ruby on Rails",
         "Spring Boot",
-        "Node",
         "AngularJS"
       ]
     },
     {
-      "label": "Tools/platforms",
+      "label": "Platforms",
       "items": [
-        "Ollama",
         "AWS",
         "Postgres",
         "MySQL",
         "Docker",
         "Kubernetes",
         "OpenSearch",
+        "Auth0",
+        "Vite",
+        "Rspack",
         "Nx",
         "MapLibre"
       ]
@@ -113,8 +151,10 @@
     {
       "label": "Other",
       "items": [
-        "full-stack architecture design",
+        "full-stack architecture",
         "domain-driven design",
+        "federated modules",
+        "tech lead",
         "sprint planning"
       ]
     }
