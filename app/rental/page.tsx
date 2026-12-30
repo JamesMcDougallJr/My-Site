@@ -4,7 +4,13 @@ import {
   mergeRentals,
   type Rental,
 } from '../../sanity/lib/rentals'
+import career from '../work/career.json'
 import { localRentals } from './listings'
+
+function inquiryHref(rental: Rental) {
+  const subject = encodeURIComponent(`Rental inquiry: ${rental.name}`)
+  return `mailto:${career.contact.email}?subject=${subject}`
+}
 
 // Pick up listing changes made in Sanity Studio without a redeploy.
 export const revalidate = 300
@@ -14,15 +20,22 @@ export const metadata = {
   description: 'Homes for rent in the Salt Lake City area.',
 }
 
-function BookButton({ href }: { href: string }) {
+function CtaButton({
+  href,
+  label,
+  external = true,
+}: {
+  href: string
+  label: string
+  external?: boolean
+}) {
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-block px-6 py-3 bg-primary-color hover:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg transition-colors duration-200 font-medium shadow-md hover:shadow-lg"
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className="inline-block px-6 py-3 bg-primary-color hover:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg transition-colors duration-200 font-medium shadow-md hover:shadow-lg text-center"
     >
-      Schedule a Tour
+      {label}
     </a>
   )
 }
@@ -54,8 +67,59 @@ function detailsLine(rental: Rental) {
     .join(' · ')
 }
 
+// Description, amenities, lease terms and extra photos. `skipHero` leaves out
+// the first photo when the caller already shows it.
+function ListingBody({
+  rental,
+  skipHero,
+}: {
+  rental: Rental
+  skipHero: boolean
+}) {
+  const photos = skipHero ? rental.photos.slice(1) : rental.photos
+
+  return (
+    <>
+      {rental.description.length > 0 && (
+        <div className="text-slate-600 dark:text-slate-400 mb-8 max-w-2xl space-y-4">
+          {rental.description.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      )}
+
+      {(rental.amenities.length > 0 || rental.terms.length > 0) && (
+        <div className="grid gap-6 md:grid-cols-2 mb-10">
+          {rental.amenities.length > 0 && (
+            <ListCard title="Amenities" items={rental.amenities} />
+          )}
+          {rental.terms.length > 0 && (
+            <ListCard title="Lease Terms" items={rental.terms} />
+          )}
+        </div>
+      )}
+
+      {photos.length > 0 && (
+        <div className="grid gap-4 sm:grid-cols-2 mb-10">
+          {photos.map((photo) => (
+            <Image
+              key={photo.src}
+              src={photo.src}
+              alt={photo.alt}
+              width={640}
+              height={480}
+              sizes="(max-width: 640px) 100vw, 336px"
+              className="w-full aspect-[4/3] object-cover rounded-lg border border-slate-200 dark:border-slate-700"
+            />
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
 function Listing({ rental, priority }: { rental: Rental; priority: boolean }) {
-  const [heroPhoto, ...morePhotos] = rental.photos
+  const heroPhoto = rental.photos[0]
 
   return (
     <article id={rental.slug} className="scroll-mt-8">
@@ -98,43 +162,12 @@ function Listing({ rental, priority }: { rental: Rental; priority: boolean }) {
             </p>
           )}
         </div>
-        {rental.bookingUrl && <BookButton href={rental.bookingUrl} />}
+        {rental.bookingUrl && (
+          <CtaButton href={rental.bookingUrl} label="Schedule a Tour" />
+        )}
       </div>
 
-      {rental.description.length > 0 && (
-        <div className="text-slate-600 dark:text-slate-400 mb-8 max-w-2xl space-y-4">
-          {rental.description.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      )}
-
-      {(rental.amenities.length > 0 || rental.terms.length > 0) && (
-        <div className="grid gap-6 md:grid-cols-2 mb-10">
-          {rental.amenities.length > 0 && (
-            <ListCard title="Amenities" items={rental.amenities} />
-          )}
-          {rental.terms.length > 0 && (
-            <ListCard title="Lease Terms" items={rental.terms} />
-          )}
-        </div>
-      )}
-
-      {morePhotos.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2 mb-10">
-          {morePhotos.map((photo) => (
-            <Image
-              key={photo.src}
-              src={photo.src}
-              alt={photo.alt}
-              width={640}
-              height={480}
-              sizes="(max-width: 640px) 100vw, 336px"
-              className="w-full aspect-[4/3] object-cover rounded-lg border border-slate-200 dark:border-slate-700"
-            />
-          ))}
-        </div>
-      )}
+      <ListingBody rental={rental} skipHero />
 
       {rental.bookingUrl && (
         <div className="text-center py-8 border-t border-slate-200 dark:border-slate-700">
@@ -144,14 +177,16 @@ function Listing({ rental, priority }: { rental: Rental; priority: boolean }) {
           <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm">
             Tours are 30 minutes and booked in advance.
           </p>
-          <BookButton href={rental.bookingUrl} />
+          <CtaButton href={rental.bookingUrl} label="Schedule a Tour" />
         </div>
       )}
     </article>
   )
 }
 
-function PastListing({ rental }: { rental: Rental }) {
+// A leased listing: a short card with a way to ask about future
+// availability, and the full details one click away.
+function LeasedListing({ rental }: { rental: Rental }) {
   const photo = rental.photos[0]
   const summary = [
     rental.rent,
@@ -163,35 +198,56 @@ function PastListing({ rental }: { rental: Rental }) {
   return (
     <li
       id={rental.slug}
-      className="flex gap-4 items-center p-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50"
+      className="scroll-mt-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50"
     >
-      {photo && (
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          width={160}
-          height={120}
-          className="w-24 h-18 aspect-[4/3] object-cover rounded-md opacity-80 flex-shrink-0"
+      <div className="flex flex-col sm:flex-row gap-4 sm:items-center p-4">
+        {photo && (
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            width={240}
+            height={180}
+            className="w-full sm:w-32 aspect-[4/3] object-cover rounded-md flex-shrink-0"
+          />
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-slate-900 dark:text-slate-100">
+            {rental.name}
+          </p>
+          {rental.location && (
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              {rental.location}
+            </p>
+          )}
+          {summary && (
+            <p className="text-sm text-slate-500 dark:text-slate-500">
+              {summary}
+            </p>
+          )}
+          <p className="text-xs uppercase tracking-wider text-slate-500 mt-1">
+            {rental.availability || 'Currently leased'}
+          </p>
+        </div>
+        <CtaButton
+          href={inquiryHref(rental)}
+          label="Ask about availability"
+          external={false}
         />
-      )}
-      <div className="min-w-0">
-        <p className="font-medium text-slate-900 dark:text-slate-100">
-          {rental.name}
-        </p>
-        {rental.location && (
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {rental.location}
-          </p>
-        )}
-        {summary && (
-          <p className="text-sm text-slate-500 dark:text-slate-500">
-            {summary}
-          </p>
-        )}
-        <p className="text-xs uppercase tracking-wider text-slate-500 mt-1">
-          {rental.availability || 'No longer available'}
-        </p>
       </div>
+      <details className="group border-t border-slate-200 dark:border-slate-700">
+        <summary className="cursor-pointer list-none flex items-center justify-between px-4 py-3 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100">
+          <span>See photos and details</span>
+          <span
+            aria-hidden="true"
+            className="transition-transform duration-200 group-open:rotate-180"
+          >
+            ▾
+          </span>
+        </summary>
+        <div className="px-4 pt-2">
+          <ListingBody rental={rental} skipHero />
+        </div>
+      </details>
     </li>
   )
 }
@@ -199,7 +255,7 @@ function PastListing({ rental }: { rental: Rental }) {
 export default async function Page() {
   const rentals = mergeRentals(localRentals, await getSanityRentals())
   const available = rentals.filter((rental) => rental.available)
-  const unavailable = rentals.filter((rental) => !rental.available)
+  const leased = rentals.filter((rental) => !rental.available)
 
   return (
     <section>
@@ -209,7 +265,9 @@ export default async function Page() {
       <p className="text-slate-500 dark:text-slate-400 text-sm mb-8">
         {available.length > 0
           ? `${available.length} ${available.length === 1 ? 'home' : 'homes'} available in the Salt Lake City area.`
-          : 'Nothing is available right now. Check back soon.'}
+          : leased.length > 0
+            ? 'Nothing is open right now. You can still ask about the homes below for when they come up again.'
+            : 'Nothing is available right now. Check back soon.'}
       </p>
 
       {available.length > 1 && (
@@ -235,20 +293,25 @@ export default async function Page() {
         ))}
       </div>
 
-      {unavailable.length > 0 && (
-        <details className="group mt-12 border-t border-slate-200 dark:border-slate-700 pt-6">
+      {leased.length > 0 && (
+        // Open by default when nothing is available, so leased homes stay
+        // easy to find and ask about.
+        <details
+          className="group/leased mt-12 border-t border-slate-200 dark:border-slate-700 pt-6"
+          open={available.length === 0}
+        >
           <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100">
-            <span>No longer available ({unavailable.length})</span>
+            <span>Currently leased ({leased.length})</span>
             <span
               aria-hidden="true"
-              className="transition-transform duration-200 group-open:rotate-180"
+              className="transition-transform duration-200 group-open/leased:rotate-180"
             >
               ▾
             </span>
           </summary>
           <ul className="mt-4 space-y-3">
-            {unavailable.map((rental) => (
-              <PastListing key={rental.slug} rental={rental} />
+            {leased.map((rental) => (
+              <LeasedListing key={rental.slug} rental={rental} />
             ))}
           </ul>
         </details>

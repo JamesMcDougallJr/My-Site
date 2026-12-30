@@ -9,11 +9,11 @@ export const localRentals: Rental[] = [
     // Details and photos come from the Zumper listing; the CTA links to Zillow.
     slug: 'liberty-wells-bungalow',
     name: 'Liberty Wells Bungalow',
-    available: true,
+    available: false,
     tagline: '2 bed · 2 bath house for rent',
     location: 'Central City–Liberty Wells, Salt Lake City',
     rent: '$2,495/month',
-    availability: 'Available December 16, 2026',
+    availability: 'Currently leased',
     description: [
       'A classic brick-and-stucco bungalow in Central City–Liberty Wells, a few minutes from downtown Salt Lake City. Inside you’ll find hardwood floors, a living room built around a stone fireplace with built-in shelving, and a kitchen with granite counters.',
       'Out back is a fenced yard with a large deck and pergola. Solar panels, in-home laundry, and air conditioning keep it comfortable year-round, and the State St / Hampton Ave bus stop is just around the corner.',
