@@ -1,18 +1,16 @@
 import Image from 'next/image'
 
-// Details and photos come from the Zumper listing; the CTA links to Zillow.
+// Details and photos come from the Zumper listing.
 const property = {
   name: 'Liberty Wells Bungalow',
-  tagline: '2 bed · 2 bath house for rent',
+  tagline: '2 bed · 2 bath house',
   location: 'Central City–Liberty Wells, Salt Lake City',
   rent: '$2,495/month',
-  availability: 'Available December 16, 2026',
+  availability: 'Rented through 2027',
   description: [
     'A classic brick-and-stucco bungalow in Central City–Liberty Wells, a few minutes from downtown Salt Lake City. Inside you’ll find hardwood floors, a living room built around a stone fireplace with built-in shelving, and a kitchen with granite counters.',
     'Out back is a fenced yard with a large deck and pergola. Solar panels, in-home laundry, and air conditioning keep it comfortable year-round, and the State St / Hampton Ave bus stop is just around the corner.',
   ],
-  bookingUrl:
-    'https://www.zillow.com/homedetails/151-E-Hampton-Ave-S-Salt-Lake-City-UT-84111/2071443884_zpid/?view=public',
   details: [
     { label: 'Bedrooms', value: '2' },
     { label: 'Baths', value: '2' },
@@ -53,20 +51,7 @@ const property = {
 
 export const metadata = {
   title: property.name,
-  description: `${property.tagline} in ${property.location}. ${property.rent}.`,
-}
-
-function BookButton() {
-  return (
-    <a
-      href={property.bookingUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-block px-6 py-3 bg-primary-color hover:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-lg transition-colors duration-200 font-medium shadow-md hover:shadow-lg"
-    >
-      Schedule a Tour
-    </a>
-  )
+  description: `${property.tagline} in ${property.location}. ${property.availability}.`,
 }
 
 function ListCard({ title, items }: { title: string; items: string[] }) {
@@ -113,21 +98,18 @@ export default function Page() {
         />
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50">
-        <div>
-          <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-            {property.rent}
-          </p>
-          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            {property.details
-              .map(({ label, value }) => `${value} ${label.toLowerCase()}`)
-              .join(' · ')}
-          </p>
-          <p className="text-sm text-slate-500 dark:text-slate-500 mt-1">
-            {property.availability}
-          </p>
-        </div>
-        <BookButton />
+      <div className="mb-8 p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50">
+        <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+          {property.availability}
+        </p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          {property.details
+            .map(({ label, value }) => `${value} ${label.toLowerCase()}`)
+            .join(' · ')}
+        </p>
+        <p className="text-sm text-slate-500 dark:text-slate-500 mt-1">
+          {property.rent}
+        </p>
       </div>
 
       <div className="text-slate-600 dark:text-slate-400 mb-8 max-w-2xl space-y-4">
@@ -155,16 +137,6 @@ export default function Page() {
           ))}
         </div>
       )}
-
-      <div className="text-center py-8 border-t border-slate-200 dark:border-slate-700">
-        <h2 className="text-lg font-medium text-slate-900 dark:text-slate-100 mb-3">
-          Interested?
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm">
-          Tours are 30 minutes and booked in advance.
-        </p>
-        <BookButton />
-      </div>
     </section>
   )
 }
