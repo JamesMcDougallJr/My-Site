@@ -2,7 +2,7 @@ import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { codeInput } from '@sanity/code-input'
 import { schemaTypes } from './sanity/schemas'
-import { structure } from './sanity/structure'
+import { structure } from './sanity/studio-structure'
 import { SECTIONS } from './sanity/lib/sections'
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? ''

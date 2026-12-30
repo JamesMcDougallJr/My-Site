@@ -1,3 +1,4 @@
+// Not named structure.ts: with tsconfig baseUrl ".", 'sanity/structure' would resolve here instead of the sanity package.
 import type { StructureResolver } from 'sanity/structure'
 import { SECTIONS } from './lib/sections'
 
