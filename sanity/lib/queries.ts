@@ -1,19 +1,23 @@
-export const postsQuery = `*[_type == "post"] | order(publishedAt desc) {
-  _id,
-  title,
-  slug,
-  publishedAt,
-  summary
-}`
-
-export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
+const listFields = `
   _id,
   title,
   slug,
   publishedAt,
   summary,
+  section,
+  tags,
+  seriesOrder,
+  series->{ title, "slug": slug.current }
+`
+
+export const postsQuery = `*[_type == "post"] | order(publishedAt desc) {${listFields}}`
+
+export const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
+  ${listFields},
   image,
-  body
+  body,
+  linkedin,
+  originalUrl
 }`
 
 export const postSlugsQuery = `*[_type == "post"] {

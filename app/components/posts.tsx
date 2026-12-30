@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { sanityFetch } from '@/sanity/sanity.client'
 import { postsQuery } from '@/sanity/lib/queries'
 import type { PostListItem } from '@/sanity/lib/types'
+import { sectionTitle } from '@/sanity/lib/sections'
 
 function formatDate(dateString: string, includeRelative = true): string {
   const date = new Date(dateString)
@@ -39,39 +40,63 @@ export async function BlogPosts(): Promise<JSX.Element> {
     )
   }
 
+  return <PostList posts={posts} showSection />
+}
+
+interface PostListProps {
+  posts: PostListItem[]
+  /** Show the Engineering / Personal label on each card. */
+  showSection?: boolean
+  label?: string
+}
+
+export function PostList({
+  posts,
+  showSection = false,
+  label = 'Blog posts',
+}: PostListProps): JSX.Element {
   return (
-    <div className="space-y-4" role="list" aria-label="Blog posts">
-      {posts.map((post) => (
-        <article key={post._id} role="listitem">
-          <Link
-            href={`/blog/${post.slug.current}`}
-            className="group block"
-            aria-label={`Read: ${post.title}`}
-          >
-            <div className="bg-card border border-slate-200 dark:border-slate-700 rounded-lg p-6 transition-all duration-300 hover-lift hover:border-accent shadow-sm hover:shadow-accent">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                <time
-                  className="text-sm text-slate-500 dark:text-slate-400 tabular-nums w-[100px]"
-                  dateTime={post.publishedAt}
-                >
-                  {formatDate(post.publishedAt, false)}
-                </time>
-                <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 group-hover:text-primary-color transition-colors duration-200 flex-1">
-                  {post.title}
-                </h3>
+    <div className="space-y-4" role="list" aria-label={label}>
+      {posts.map((post) => {
+        const section = showSection ? sectionTitle(post.section) : null
+        const meta = [section, post.series?.title].filter(Boolean).join(' · ')
+        return (
+          <article key={post._id} role="listitem">
+            <Link
+              href={`/blog/${post.slug.current}`}
+              className="group block"
+              aria-label={`Read: ${post.title}`}
+            >
+              <div className="bg-card border border-slate-200 dark:border-slate-700 rounded-lg p-6 transition-all duration-300 hover-lift hover:border-accent shadow-sm hover:shadow-accent">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                  <time
+                    className="text-sm text-slate-500 dark:text-slate-400 tabular-nums w-[100px]"
+                    dateTime={post.publishedAt}
+                  >
+                    {formatDate(post.publishedAt, false)}
+                  </time>
+                  <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100 group-hover:text-primary-color transition-colors duration-200 flex-1">
+                    {post.title}
+                  </h3>
+                </div>
+                {meta && (
+                  <p className="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    {meta}
+                  </p>
+                )}
+                {post.summary && (
+                  <p className="text-slate-600 dark:text-slate-400 mt-2 text-sm line-clamp-2">
+                    {post.summary}
+                  </p>
+                )}
+                <div className="mt-3 flex items-center text-primary-color text-sm font-medium group-hover:text-accent transition-colors">
+                  Read more <span aria-hidden="true">→</span>
+                </div>
               </div>
-              {post.summary && (
-                <p className="text-slate-600 dark:text-slate-400 mt-2 text-sm line-clamp-2">
-                  {post.summary}
-                </p>
-              )}
-              <div className="mt-3 flex items-center text-primary-color text-sm font-medium group-hover:text-accent transition-colors">
-                Read more <span aria-hidden="true">→</span>
-              </div>
-            </div>
-          </Link>
-        </article>
-      ))}
+            </Link>
+          </article>
+        )
+      })}
     </div>
   )
 }
