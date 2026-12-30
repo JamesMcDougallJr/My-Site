@@ -49,12 +49,11 @@ Book a Session (https://calendly.com/jamesimcdougalljr/30min)
 ## Projects (/projects)
 
 # Projects
-SmollamaActiveDistributed LLM coordination for resource-constrained devicesPythonFastAPISQLiteOllamaVector Embeddings+4 moreExplore → (/projects/smollama)Historical MapActiveInteractive dark-themed map exploring historical sites and markers across UtahTypeScriptNext.jsOpenLayersStadia MapsVercelExplore → (/projects/historical-map)Webcam Object DetectionActiveReal-time object detection running client-side on your webcam feedTypeScriptReactNext.jsMediaPipe Tasks VisionEfficientDet Lite0Explore → (/projects/webcam-object-detection)
+SmollamaDistributed LLM coordination for resource-constrained devicesPythonFastAPISQLiteOllamaVector Embeddings+4 moreExplore → (/projects/smollama)Historical MapInteractive dark-themed map exploring historical sites and markers across UtahTypeScriptNext.jsOpenLayersStadia MapsVercelExplore → (/projects/historical-map)Webcam Object DetectionReal-time object detection running client-side on your webcam feedTypeScriptReactNext.jsMediaPipe Tasks VisionEfficientDet Lite0Explore → (/projects/webcam-object-detection)
 
 ## Smollama | James McDougall (/projects/smollama)
 
 # Smollama
-Active
 Distributed LLM coordination for resource-constrained devices
 View on GitHub (https://github.com/JamesMcDougallJr/smollama)
 ## Overview
@@ -85,7 +84,6 @@ pytest
 ## Historical Map | James McDougall (/projects/historical-map)
 
 # Historical Map
-Active
 Interactive dark-themed map exploring historical sites and markers across Utah
 View on GitHub (https://github.com/JamesMcDougallJr/historical-map)View Live Demo (https://historical-map-omega.vercel.app/map)
 ## Overview
@@ -106,7 +104,6 @@ Stadia MapsVercel
 ## Webcam Object Detection | James McDougall (/projects/webcam-object-detection)
 
 # Webcam Object Detection
-Active
 Real-time object detection running client-side on your webcam feed
 View on GitHub (https://github.com/JamesMcDougallJr/portfolio-starter-kit)
 ## Overview

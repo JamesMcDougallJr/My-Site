@@ -29,15 +29,9 @@ export default function ProjectsPage(): JSX.Element {
             href={`/projects/${project.slug}`}
             className="group relative p-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/50 hover:shadow-lg transition-all duration-300 hover-lift"
           >
-            <div className="flex items-start justify-between mb-3">
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                {project.title}
-              </h2>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                {project.status}
-              </span>
-            </div>
+            <h2 className="mb-3 text-xl font-semibold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              {project.title}
+            </h2>
             <p className="text-slate-600 dark:text-slate-400 mb-4">
               {project.description}
             </p>

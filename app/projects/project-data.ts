@@ -17,7 +17,6 @@ export interface Project {
   techStack: TechItem[]
   githubUrl: string
   liveUrl?: string
-  status: 'Active' | 'Beta' | 'Archived'
 }
 
 export const projects: Project[] = [
@@ -72,7 +71,6 @@ export const projects: Project[] = [
       { name: 'pytest', category: 'testing' },
     ],
     githubUrl: 'https://github.com/JamesMcDougallJr/smollama',
-    status: 'Active',
   },
   {
     slug: 'historical-map',
@@ -107,7 +105,6 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/JamesMcDougallJr/historical-map',
     liveUrl: 'https://historical-map-omega.vercel.app/map',
-    status: 'Active',
   },
   {
     slug: 'webcam-object-detection',
@@ -146,7 +143,6 @@ export const projects: Project[] = [
       { name: 'EfficientDet Lite0', category: 'ai' },
     ],
     githubUrl: 'https://github.com/JamesMcDougallJr/portfolio-starter-kit',
-    status: 'Active',
   },
 ]
 

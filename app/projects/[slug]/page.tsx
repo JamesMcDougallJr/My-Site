@@ -68,15 +68,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
     <section>
       {/* Header */}
       <div className="mb-8">
-        <div className="flex items-center gap-3 mb-3">
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            {project.title}
-          </h1>
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-            {project.status}
-          </span>
-        </div>
+        <h1 className="mb-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          {project.title}
+        </h1>
         <p className="text-lg text-slate-600 dark:text-slate-400 mb-4">
           {project.description}
         </p>
