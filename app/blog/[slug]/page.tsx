@@ -3,7 +3,7 @@ import { sanityFetch, isSanityConfigured } from '@/sanity/sanity.client'
 import { postBySlugQuery, postSlugsQuery } from '@/sanity/lib/queries'
 import { BlogPortableText } from '@/app/components/portable-text'
 import { baseUrl } from 'app/sitemap'
-import { siteConfig } from '@/app/lib/seo'
+import { siteConfig, ogImageUrl, rssAlternate } from '@/app/lib/seo'
 import type { Metadata } from 'next'
 import type { Post } from '@/sanity/lib/types'
 import { sectionTitle } from '@/sanity/lib/sections'
@@ -39,18 +39,25 @@ export async function generateMetadata({
 
   if (!post) return
 
-  const ogImage = `${baseUrl}/og?title=${encodeURIComponent(post.title)}`
+  const ogImage = `${baseUrl}${ogImageUrl(post.title)}`
+  const path = `/blog/${post.slug.current}`
 
   return {
     title: post.title,
     description: post.summary,
+    alternates: { canonical: path, types: rssAlternate },
     openGraph: {
       title: post.title,
       description: post.summary,
       type: 'article',
       publishedTime: post.publishedAt,
-      url: `${baseUrl}/blog/${post.slug.current}`,
-      images: [{ url: ogImage }],
+      modifiedTime: post._updatedAt ?? post.publishedAt,
+      authors: [baseUrl],
+      section: sectionTitle(post.section) ?? undefined,
+      tags: post.tags ?? undefined,
+      url: path,
+      siteName: siteConfig.name,
+      images: [{ url: ogImage, width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -82,15 +89,21 @@ export default async function Blog({
             '@type': 'BlogPosting',
             headline: post.title,
             datePublished: post.publishedAt,
-            dateModified: post.publishedAt,
+            dateModified: post._updatedAt ?? post.publishedAt,
             description: post.summary,
             articleSection: sectionTitle(post.section) ?? undefined,
             keywords: post.tags?.length ? post.tags.join(', ') : undefined,
-            image: `/og?title=${encodeURIComponent(post.title)}`,
+            image: `${baseUrl}${ogImageUrl(post.title)}`,
             url: `${baseUrl}/blog/${post.slug.current}`,
+            mainEntityOfPage: `${baseUrl}/blog/${post.slug.current}`,
+            isPartOf: post.series
+              ? { '@type': 'CreativeWorkSeries', name: post.series.title }
+              : undefined,
             author: {
               '@type': 'Person',
+              '@id': `${baseUrl}/#person`,
               name: siteConfig.name,
+              alternateName: siteConfig.alternateName,
               url: baseUrl,
               sameAs: [siteConfig.social.linkedin, siteConfig.social.github],
             },

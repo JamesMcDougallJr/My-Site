@@ -3,13 +3,15 @@ import { sanityFetch } from '@/sanity/sanity.client'
 import { postsQuery } from '@/sanity/lib/queries'
 import { SECTIONS } from '@/sanity/lib/sections'
 import type { PostListItem } from '@/sanity/lib/types'
+import { pageMetadata } from '@/app/lib/seo'
 
 export const revalidate = 3600 // Revalidate every hour
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Articles',
   description: 'Long-form engineering, history and personal writing by James McDougall.',
-}
+  path: '/blog',
+})
 
 export default async function Page(): Promise<JSX.Element> {
   const posts = (await sanityFetch<PostListItem[]>(postsQuery)) ?? []

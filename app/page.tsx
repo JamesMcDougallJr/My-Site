@@ -5,12 +5,14 @@ import Link from 'next/link'
 import { LoadingSpinner } from './components/loading-spinner'
 import { MapShowcase } from './components/map-showcase'
 import { projects } from './projects/project-data'
-import { siteConfig } from './lib/seo'
+import { siteConfig, pageMetadata } from './lib/seo'
 import { baseUrl } from './sitemap'
 
 const historicalMap = projects.find((project) => project.slug === 'historical-map')
 const mapUrl = historicalMap?.liveUrl
 const yearsUrl = mapUrl ? new URL('/years', mapUrl).toString() : undefined
+
+export const metadata = pageMetadata({ path: '/' })
 
 export default function Page(): JSX.Element {
   return (
@@ -22,8 +24,11 @@ export default function Page(): JSX.Element {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Person',
+            '@id': `${baseUrl}/#person`,
             name: siteConfig.name,
+            alternateName: siteConfig.alternateName,
             url: baseUrl,
+            image: `${baseUrl}/profile.jpeg`,
             jobTitle: 'Software Engineer & AI Builder',
             description: siteConfig.description,
             worksFor: { '@type': 'Organization', name: 'Realm Alliance' },
@@ -42,6 +47,20 @@ export default function Page(): JSX.Element {
               addressRegion: siteConfig.location.region,
               addressCountry: siteConfig.location.country,
             },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: siteConfig.name,
+            alternateName: siteConfig.alternateName,
+            url: baseUrl,
+            publisher: { '@id': `${baseUrl}/#person` },
           }),
         }}
       />

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { AiFitQuiz } from './quiz'
+import { pageMetadata } from '@/app/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Where could AI help your business?',
   description:
     'A one-minute quiz for small businesses that points to a practical first AI project.',
-}
+  path: '/ai-fit',
+})
 
 export default function AiFitPage(): JSX.Element {
   return (

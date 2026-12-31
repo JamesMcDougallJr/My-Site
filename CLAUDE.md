@@ -58,7 +58,8 @@ npx sanity@latest schema deploy
 - **Sitemap**: Auto-generated at `/sitemap.xml` from `app/sitemap.ts`, includes all blog posts and routes
 - **OG Images**: Dynamic Open Graph images via `/og` route
 - **JSON-LD**: Structured data for blog posts as BlogPosting schema
-- **Base URL**: Defined in `app/sitemap.ts` as `baseUrl` constant (currently points to vercel.app demo)
+- **Base URL**: Defined in `app/sitemap.ts` as `baseUrl` (`https://www.jamesmcdougalljr.com`; the apex domain redirects to www)
+- **Page metadata**: use `pageMetadata({ title, description, path })` from `app/lib/seo.ts` so each page gets a canonical URL and its own share card
 
 ### Special Features
 - **Object Detection**: `app/components/object_detector/` contains MediaPipe-based webcam object detection
@@ -95,7 +96,7 @@ npx sanity@latest schema deploy
 
 - The site uses **npm** as the package manager
 - **Node Version**: Locked to a specific version via `.nvmrc`
-- **Base URL**: When deploying, update `baseUrl` in `app/sitemap.ts` to the production domain
+- **Base URL**: `baseUrl` in `app/sitemap.ts` must match the domain Vercel serves (www)
 - **Blog Posts**: Managed via Sanity Studio at `/studio` - create and publish posts there
 - **Environment Variables**: Requires `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in `.env.local`
 - **Schema Deployment**: After changing schemas in `sanity/schemas/`, run `npx sanity@latest schema deploy`

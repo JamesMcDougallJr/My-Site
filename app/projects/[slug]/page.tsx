@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Suspense, lazy } from 'react'
 import { projects, getProject } from '../project-data'
 import { LoadingSpinner } from '../../components/loading-spinner'
+import { pageMetadata } from '@/app/lib/seo'
 
 const ObjectDetectionPlayer = lazy(() =>
   import('../../components/object_detector/object_detection_player').then(
@@ -43,10 +44,11 @@ export async function generateMetadata({
   const project = getProject(slug)
   if (!project) return { title: 'Project Not Found' }
 
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.description,
-  }
+    path: `/projects/${project.slug}`,
+  })
 }
 
 export default async function ProjectPage({ params }: { params: Params }) {
