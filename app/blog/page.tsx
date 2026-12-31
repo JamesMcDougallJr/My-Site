@@ -8,7 +8,7 @@ export const revalidate = 3600 // Revalidate every hour
 
 export const metadata = {
   title: 'Articles',
-  description: 'Long-form engineering and personal writing by James McDougall.',
+  description: 'Long-form engineering, history and personal writing by James McDougall.',
 }
 
 export default async function Page(): Promise<JSX.Element> {

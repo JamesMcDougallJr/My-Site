@@ -3,8 +3,8 @@ import type { StructureResolver } from 'sanity/structure'
 import { SECTIONS } from './lib/sections'
 
 /**
- * Studio sidebar: articles split by section so engineering and personal
- * writing never share one list.
+ * Studio sidebar: articles split by section so engineering, history and
+ * personal writing never share one list.
  */
 export const structure: StructureResolver = (S) =>
   S.list()

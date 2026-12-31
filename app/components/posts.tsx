@@ -45,7 +45,7 @@ export async function BlogPosts(): Promise<JSX.Element> {
 
 interface PostListProps {
   posts: PostListItem[]
-  /** Show the Engineering / Personal label on each card. */
+  /** Show the section label (Engineering, History, Personal) on each card. */
   showSection?: boolean
   label?: string
 }

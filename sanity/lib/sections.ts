@@ -1,6 +1,6 @@
 /**
- * Article sections keep long-form engineering writing apart from personal
- * writing (history, essays, life). Every post belongs to exactly one.
+ * Article sections keep long-form engineering writing, history writing and
+ * personal essays apart. Every post belongs to exactly one.
  */
 export const SECTIONS = [
   {
@@ -9,9 +9,14 @@ export const SECTIONS = [
     description: 'Technical deep dives, systems, tooling and how things are built.',
   },
   {
+    value: 'history',
+    title: 'History',
+    description: 'History essays and series, like This Past Century.',
+  },
+  {
     value: 'personal',
     title: 'Personal',
-    description: 'History, essays and thoughts outside of engineering.',
+    description: 'Essays and thoughts outside of engineering and history.',
   },
 ] as const
 

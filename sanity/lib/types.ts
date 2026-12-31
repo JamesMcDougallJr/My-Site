@@ -11,7 +11,7 @@ export interface PostListItem {
   slug: { current: string }
   publishedAt: string
   summary: string
-  /** 'engineering' | 'personal'; null until the post is given a section. */
+  /** 'engineering' | 'history' | 'personal'; null until the post is given a section. */
   section: string | null
   tags: string[] | null
   seriesOrder: number | null
