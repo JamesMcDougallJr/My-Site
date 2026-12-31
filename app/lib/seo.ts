@@ -3,8 +3,9 @@ import { baseUrl } from '../sitemap'
 
 export const siteConfig = {
   name: 'James McDougall',
-  // The name as it appears in the domain and on GitHub. Used only in
-  // structured data so search engines connect both forms to one person.
+  // The name as it appears in the domain and on GitHub. Used in structured
+  // data and as the home page title and heading, so search engines connect
+  // both forms to one person.
   alternateName: 'James McDougall Jr',
   title: 'James McDougall',
   description:

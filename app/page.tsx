@@ -7,12 +7,21 @@ import { MapShowcase } from './components/map-showcase'
 import { projects } from './projects/project-data'
 import { siteConfig, pageMetadata } from './lib/seo'
 import { baseUrl } from './sitemap'
+import type { Metadata } from 'next'
 
 const historicalMap = projects.find((project) => project.slug === 'historical-map')
 const mapUrl = historicalMap?.liveUrl
 const yearsUrl = mapUrl ? new URL('/years', mapUrl).toString() : undefined
 
-export const metadata = pageMetadata({ path: '/' })
+// The home page uses the full name with Jr so it stands apart from other
+// people named James McDougall in search results and share cards.
+const homeMetadata = pageMetadata({ path: '/' })
+export const metadata: Metadata = {
+  ...homeMetadata,
+  title: { absolute: siteConfig.alternateName },
+  openGraph: { ...homeMetadata.openGraph, title: siteConfig.alternateName },
+  twitter: { ...homeMetadata.twitter, title: siteConfig.alternateName },
+}
 
 export default function Page(): JSX.Element {
   return (
@@ -67,14 +76,14 @@ export default function Page(): JSX.Element {
       <section className="mb-12">
         <Image
           src="/profile.jpeg"
-          alt="James McDougall"
+          alt="James McDougall Jr"
           width={160}
           height={160}
           className="rounded-full mb-6 border-2 border-slate-200 dark:border-slate-700"
           priority
         />
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-          James McDougall
+          James McDougall Jr
         </h1>
         <p className="text-xl font-medium text-slate-700 dark:text-slate-300 mb-4">
           Building AI for mining at Realm Alliance

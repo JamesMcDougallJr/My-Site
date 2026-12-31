@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { PostList } from 'app/components/posts'
 import { sanityFetch } from '@/sanity/sanity.client'
 import { postsQuery } from '@/sanity/lib/queries'
@@ -71,7 +72,13 @@ export default async function Page(): Promise<JSX.Element> {
                   id={`${group.id}-heading`}
                   className="text-2xl font-semibold text-slate-900 dark:text-slate-100"
                 >
-                  {group.title}
+                  {group.id === 'other' ? (
+                    group.title
+                  ) : (
+                    <Link href={`/blog/${group.id}`} className="hover:text-primary-color">
+                      {group.title}
+                    </Link>
+                  )}
                 </h2>
                 <p className="mt-1 mb-4 text-sm text-slate-600 dark:text-slate-400">
                   {group.description}
