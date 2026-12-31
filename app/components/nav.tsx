@@ -21,6 +21,9 @@ const navItems = {
     name: 'projects',
   },
   ...(CHAT_AGENT_ENABLED ? { '/agents': { name: 'agents' } } : {}),
+  '/slop': {
+    name: 'slop',
+  },
   '/tutoring': {
     name: 'tutoring',
   },

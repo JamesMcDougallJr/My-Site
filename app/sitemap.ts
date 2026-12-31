@@ -24,7 +24,7 @@ export default async function sitemap() {
 
   // No lastModified on fixed pages: a date that changes every day tells
   // crawlers nothing, and they learn to ignore it.
-  const routes = ['', '/work', '/blog', '/blog/engineering', '/blog/history', '/blog/personal', '/tutoring', '/ai-fit', '/rental', ...projectRoutes].map((route) => ({
+  const routes = ['', '/work', '/blog', '/blog/engineering', '/blog/history', '/blog/personal', '/tutoring', '/ai-fit', '/slop', '/rental', ...projectRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
   }))
 
