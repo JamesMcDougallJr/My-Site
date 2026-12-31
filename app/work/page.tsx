@@ -1,7 +1,12 @@
 import type { Metadata } from 'next'
 import { siteConfig } from '../lib/seo'
 import career from './career.json'
+import { CareerTimeline } from './career-timeline'
 import { PrintButton } from './print-button'
+
+function jobId(company: string): string {
+  return `job-${company.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+}
 
 export const metadata: Metadata = {
   title: 'Work',
@@ -52,11 +57,22 @@ export default function WorkPage(): JSX.Element {
 
       <section className="mb-12">
         <h2 className={headingClass}>Experience</h2>
+        <CareerTimeline
+          jobs={jobs.map((job) => ({
+            id: jobId(job.company),
+            company: job.company,
+            title: job.title,
+            start: job.start,
+            end: job.end,
+            summary: job.summary,
+          }))}
+        />
         <ol className="space-y-10">
           {jobs.map((job) => (
             <li
               key={job.company}
-              className="border-l-2 border-slate-200 dark:border-slate-700 pl-6"
+              id={jobId(job.company)}
+              className="scroll-mt-24 border-l-2 border-slate-200 dark:border-slate-700 pl-6"
             >
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">

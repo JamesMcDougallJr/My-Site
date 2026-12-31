@@ -3,8 +3,14 @@ import { Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { LoadingSpinner } from './components/loading-spinner'
+import { MapShowcase } from './components/map-showcase'
+import { projects } from './projects/project-data'
 import { siteConfig } from './lib/seo'
 import { baseUrl } from './sitemap'
+
+const historicalMap = projects.find((project) => project.slug === 'historical-map')
+const mapUrl = historicalMap?.liveUrl
+const yearsUrl = mapUrl ? new URL('/years', mapUrl).toString() : undefined
 
 export default function Page(): JSX.Element {
   return (
@@ -164,6 +170,10 @@ export default function Page(): JSX.Element {
           Take the one-minute quiz
         </Link>
       </p>
+
+      {mapUrl && yearsUrl && (
+        <MapShowcase mapUrl={mapUrl} yearsUrl={yearsUrl} />
+      )}
 
       <section className="relative mt-8">
         {/* Subtle gradient background */}
