@@ -6,6 +6,7 @@ import {
 } from '../../sanity/lib/rentals'
 import career from '../work/career.json'
 import { localRentals } from './listings'
+import { pageMetadata } from '@/app/lib/seo'
 
 function inquiryHref(rental: Rental) {
   const subject = encodeURIComponent(`Rental inquiry: ${rental.name}`)
@@ -15,10 +16,11 @@ function inquiryHref(rental: Rental) {
 // Pick up listing changes made in Sanity Studio without a redeploy.
 export const revalidate = 300
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Rentals',
   description: 'Homes for rent in the Salt Lake City area.',
-}
+  path: '/rental',
+})
 
 function CtaButton({
   href,

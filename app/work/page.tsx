@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { siteConfig } from '../lib/seo'
+import { siteConfig, pageMetadata } from '../lib/seo'
 import career from './career.json'
 import { CareerTimeline } from './career-timeline'
 import { PrintButton } from './print-button'
@@ -8,11 +8,12 @@ function jobId(company: string): string {
   return `job-${company.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Work',
   description:
     'Work history of James McDougall, a software engineer building AI for mining at Realm Alliance.',
-}
+  path: '/work',
+})
 
 const headingClass =
   'text-2xl font-semibold mb-6 text-slate-900 dark:text-slate-100'

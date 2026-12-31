@@ -1,10 +1,12 @@
 import Image from 'next/image'
+import { pageMetadata } from '@/app/lib/seo'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Tutoring',
   description:
     'Private and group tutoring services in Computer Science, History, and English.',
-}
+  path: '/tutoring',
+})
 
 const subjects = [
   {

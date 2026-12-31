@@ -1,5 +1,6 @@
 const listFields = `
   _id,
+  _updatedAt,
   title,
   slug,
   publishedAt,

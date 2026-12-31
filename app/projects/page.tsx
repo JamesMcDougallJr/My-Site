@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { projects } from './project-data'
+import { pageMetadata } from '@/app/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Projects',
   description: 'Open source projects and tools by James McDougall.',
-}
+  path: '/projects',
+})
 
 const categoryColors: Record<string, string> = {
   core: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',

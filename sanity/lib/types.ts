@@ -7,6 +7,7 @@ export interface SeriesRef {
 
 export interface PostListItem {
   _id: string
+  _updatedAt?: string
   title: string
   slug: { current: string }
   publishedAt: string
