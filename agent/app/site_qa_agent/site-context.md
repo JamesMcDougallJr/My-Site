@@ -49,7 +49,7 @@ Book a Session (https://calendly.com/jamesimcdougalljr/30min)
 ## Projects (/projects)
 
 # Projects
-SmollamaDistributed LLM coordination for resource-constrained devicesPythonFastAPISQLiteOllamaVector Embeddings+4 moreExplore → (/projects/smollama)Historical MapInteractive dark-themed map exploring historical sites and markers across UtahTypeScriptNext.jsOpenLayersStadia MapsVercelExplore → (/projects/historical-map)Webcam Object DetectionReal-time object detection running client-side on your webcam feedTypeScriptReactNext.jsMediaPipe Tasks VisionEfficientDet Lite0Explore → (/projects/webcam-object-detection)
+SmollamaDistributed LLM coordination for resource-constrained devicesPythonFastAPISQLiteOllamaVector Embeddings+4 moreExplore → (/projects/smollama)Historical MapInteractive map of historical events you can explore by place, by year, and side by sideTypeScriptNext.jsOpenLayersPostgreSQL + PostGISMartin vector tiles+4 moreExplore → (/projects/historical-map)Webcam Object DetectionReal-time object detection running client-side on your webcam feedTypeScriptReactNext.jsMediaPipe Tasks VisionEfficientDet Lite0Explore → (/projects/webcam-object-detection)
 
 ## Smollama | James McDougall (/projects/smollama)
 
@@ -84,23 +84,32 @@ pytest
 ## Historical Map | James McDougall (/projects/historical-map)
 
 # Historical Map
-Interactive dark-themed map exploring historical sites and markers across Utah
+Interactive map of historical events you can explore by place, by year, and side by side
 View on GitHub (https://github.com/JamesMcDougallJr/historical-map)View Live Demo (https://historical-map-omega.vercel.app/map)
 ## Overview
-Historical Map is an interactive web map built with OpenLayers for exploring historical points of interest. It renders a dark-themed base layer from Stadia Maps with a vector layer of markers, letting visitors pan and zoom around Utah to discover the history behind specific locations.
+Historical Map is a web map of historical events. Visitors pan and zoom to find events where they happened, move along a timeline, and compare two dates side by side on synced maps. Every decade, century, and millennium the map covers gets its own page, and readers can search, find events near where they are standing, or subscribe to on-this-day anniversaries in their own calendar. Behind it, a queue-based ingestion service is being built to bring in events from outside sources automatically.
 ## Key Features
-### Interactive Map
-Pan and zoom across a dark-themed OpenLayers map centered on Utah.
-### Historical Markers
-Vector layer of markers highlighting historical sites and points of interest.
-### Dark Tile Theme
-Stadia Maps dark tiles for a clean, legible map that fits a dark UI.
+### Map and Timeline
+Pan and zoom to events pinned where they happened, and move along a timeline to see what fell in each period.
+### Compare Two Dates
+Two synced maps on one screen, with a list of what changed between the years you pick.
+### Year, Decade, and Century Pages
+A page for each period the map covers, with its events on a timeline and a map.
+### Search and Events Near Me
+Search events, places, and years, or find history nearest to where you are. Your location is never stored.
+### Calendar Feeds and Classroom Lessons
+Subscribe to on-this-day anniversaries in your own calendar, or build a lesson with a student link and a printable worksheet.
+### Map Inside Claude
+An MCP app that shows the interactive map inline in a Claude conversation.
 ## Tech Stack
 ### Core
 TypeScriptNext.jsOpenLayers
 ### Infrastructure
-Stadia MapsVercel
-
+PostgreSQL + PostGISMartin vector tilesNestJS + BullMQVercel
+### AI
+Model Context Protocol
+### Testing
+Playwright
 ## Webcam Object Detection | James McDougall (/projects/webcam-object-detection)
 
 # Webcam Object Detection
