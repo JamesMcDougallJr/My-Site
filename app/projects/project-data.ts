@@ -76,24 +76,24 @@ export const projects: Project[] = [
     slug: 'historical-map',
     title: 'Historical Map',
     description:
-      'Interactive dark-themed map exploring historical sites and markers across Utah',
+      'Interactive map of historical events you can explore by place and by year',
     overview:
-      'Historical Map is an interactive web map built with OpenLayers for exploring historical points of interest. It renders a dark-themed base layer from Stadia Maps with a vector layer of markers, letting visitors pan and zoom around Utah to discover the history behind specific locations.',
+      'Historical Map is an interactive web map for exploring historical events by place and by time. Visitors pan and zoom to find events, move along a timeline, and browse pages that gather the events of each decade, century, and millennium the map covers.',
     features: [
       {
-        title: 'Interactive Map',
+        title: 'Event Map',
         description:
-          'Pan and zoom across a dark-themed OpenLayers map centered on Utah.',
+          'Pan and zoom to find historical events pinned where they happened.',
       },
       {
-        title: 'Historical Markers',
+        title: 'Timeline',
         description:
-          'Vector layer of markers highlighting historical sites and points of interest.',
+          'Move through time to see which events fall in each period.',
       },
       {
-        title: 'Dark Tile Theme',
+        title: 'Year Pages',
         description:
-          'Stadia Maps dark tiles for a clean, legible map that fits a dark UI.',
+          'Browse the events of each decade, century, and millennium from one index.',
       },
     ],
     techStack: [

@@ -49,7 +49,7 @@ Book a Session (https://calendly.com/jamesimcdougalljr/30min)
 ## Projects (/projects)
 
 # Projects
-SmollamaDistributed LLM coordination for resource-constrained devicesPythonFastAPISQLiteOllamaVector Embeddings+4 moreExplore → (/projects/smollama)Historical MapInteractive dark-themed map exploring historical sites and markers across UtahTypeScriptNext.jsOpenLayersStadia MapsVercelExplore → (/projects/historical-map)Webcam Object DetectionReal-time object detection running client-side on your webcam feedTypeScriptReactNext.jsMediaPipe Tasks VisionEfficientDet Lite0Explore → (/projects/webcam-object-detection)
+SmollamaDistributed LLM coordination for resource-constrained devicesPythonFastAPISQLiteOllamaVector Embeddings+4 moreExplore → (/projects/smollama)Historical MapInteractive map of historical events you can explore by place and by yearTypeScriptNext.jsOpenLayersStadia MapsVercelExplore → (/projects/historical-map)Webcam Object DetectionReal-time object detection running client-side on your webcam feedTypeScriptReactNext.jsMediaPipe Tasks VisionEfficientDet Lite0Explore → (/projects/webcam-object-detection)
 
 ## Smollama | James McDougall (/projects/smollama)
 
@@ -84,17 +84,17 @@ pytest
 ## Historical Map | James McDougall (/projects/historical-map)
 
 # Historical Map
-Interactive dark-themed map exploring historical sites and markers across Utah
+Interactive map of historical events you can explore by place and by year
 View on GitHub (https://github.com/JamesMcDougallJr/historical-map)View Live Demo (https://historical-map-omega.vercel.app/map)
 ## Overview
-Historical Map is an interactive web map built with OpenLayers for exploring historical points of interest. It renders a dark-themed base layer from Stadia Maps with a vector layer of markers, letting visitors pan and zoom around Utah to discover the history behind specific locations.
+Historical Map is an interactive web map for exploring historical events by place and by time. Visitors pan and zoom to find events, move along a timeline, and browse pages that gather the events of each decade, century, and millennium the map covers.
 ## Key Features
-### Interactive Map
-Pan and zoom across a dark-themed OpenLayers map centered on Utah.
-### Historical Markers
-Vector layer of markers highlighting historical sites and points of interest.
-### Dark Tile Theme
-Stadia Maps dark tiles for a clean, legible map that fits a dark UI.
+### Event Map
+Pan and zoom to find historical events pinned where they happened.
+### Timeline
+Move through time to see which events fall in each period.
+### Year Pages
+Browse the events of each decade, century, and millennium from one index.
 ## Tech Stack
 ### Core
 TypeScriptNext.jsOpenLayers
