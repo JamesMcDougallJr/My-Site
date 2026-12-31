@@ -155,6 +155,16 @@ export default function Page(): JSX.Element {
         </a>
       </section>
 
+      <p className="-mt-6 mb-12 text-sm text-slate-600 dark:text-slate-400">
+        Not sure where AI fits your business?{' '}
+        <Link
+          href="/ai-fit"
+          className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+        >
+          Take the one-minute quiz
+        </Link>
+      </p>
+
       <section className="relative mt-8">
         {/* Subtle gradient background */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20 rounded-2xl -z-10" />

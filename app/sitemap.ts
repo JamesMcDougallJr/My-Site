@@ -21,7 +21,7 @@ export default async function sitemap() {
     '/projects/webcam-object-detection',
   ]
 
-  const routes = ['', '/work', '/blog', '/tutoring', '/rental', ...projectRoutes].map((route) => ({
+  const routes = ['', '/work', '/blog', '/tutoring', '/ai-fit', '/rental', ...projectRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split('T')[0],
   }))
