@@ -6,6 +6,7 @@ import { baseUrl } from 'app/sitemap'
 import { siteConfig } from '@/app/lib/seo'
 import type { Metadata } from 'next'
 import type { Post } from '@/sanity/lib/types'
+import { sectionTitle } from '@/sanity/lib/sections'
 
 export const revalidate = 3600
 
@@ -83,6 +84,8 @@ export default async function Blog({
             datePublished: post.publishedAt,
             dateModified: post.publishedAt,
             description: post.summary,
+            articleSection: sectionTitle(post.section) ?? undefined,
+            keywords: post.tags?.length ? post.tags.join(', ') : undefined,
             image: `/og?title=${encodeURIComponent(post.title)}`,
             url: `${baseUrl}/blog/${post.slug.current}`,
             author: {
@@ -97,14 +100,58 @@ export default async function Blog({
       <h1 className="title font-semibold text-3xl tracking-tighter mb-2 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
         {post.title}
       </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm">
+      <div className="flex flex-wrap justify-between items-center gap-2 mt-2 mb-8 text-sm">
         <p className="text-sm text-slate-600 dark:text-slate-400">
           {formatDate(post.publishedAt)}
         </p>
+        {(sectionTitle(post.section) ?? post.series) && (
+          <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {[
+              sectionTitle(post.section),
+              post.series
+                ? `${post.series.title}${
+                    post.seriesOrder != null ? `, part ${post.seriesOrder}` : ''
+                  }`
+                : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+        )}
       </div>
       <article className="prose dark:prose-invert max-w-none">
         <BlogPortableText content={post.body} />
       </article>
+      {(post.originalUrl || post.linkedin?.url) && (
+        <footer className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400 space-y-1">
+          {post.originalUrl && (
+            <p>
+              Originally published at{' '}
+              <a
+                href={post.originalUrl}
+                className="text-blue-600 dark:text-blue-400 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {new URL(post.originalUrl).hostname.replace(/^www\./, '')}
+              </a>
+              .
+            </p>
+          )}
+          {post.linkedin?.url && post.linkedin.url !== post.originalUrl && (
+            <p>
+              <a
+                href={post.linkedin.url}
+                className="text-blue-600 dark:text-blue-400 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Discuss the short version on LinkedIn
+              </a>
+            </p>
+          )}
+        </footer>
+      )}
     </section>
   )
 }

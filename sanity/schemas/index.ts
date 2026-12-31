@@ -1,4 +1,5 @@
 import post from './post'
 import rental from './rental'
+import series from './series'
 
-export const schemaTypes = [post, rental]
+export const schemaTypes = [post, series, rental]

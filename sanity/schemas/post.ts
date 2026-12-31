@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { SECTIONS, sectionTitle } from '../lib/sections'
 
 export default defineType({
   name: 'post',
@@ -22,6 +23,48 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'section',
+      title: 'Section',
+      description:
+        'Engineering or Personal. Keeps technical writing apart from history, essays and everything else.',
+      type: 'string',
+      options: {
+        list: SECTIONS.map(({ title, value }) => ({ title, value })),
+        layout: 'radio',
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'series',
+      title: 'Series',
+      description: 'Optional. Group related articles, like This Past Century.',
+      type: 'reference',
+      to: [{ type: 'series' }],
+      options: {
+        filter: ({ document }) => {
+          const section = (document as { section?: string } | undefined)?.section
+          return section
+            ? { filter: 'section == $section', params: { section } }
+            : { filter: 'defined(section)' }
+        },
+      },
+    }),
+    defineField({
+      name: 'seriesOrder',
+      title: 'Part number in series',
+      type: 'number',
+      hidden: ({ document }) => !document?.series,
+      validation: (Rule) => Rule.integer().min(0),
+    }),
+    defineField({
+      name: 'tags',
+      title: 'Tags',
+      description: 'Optional topics, like "history", "ai", "distributed systems".',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { layout: 'tags' },
+    }),
+    defineField({
       name: 'publishedAt',
       title: 'Published At',
       type: 'datetime',
@@ -41,6 +84,30 @@ export default defineType({
       options: {
         hotspot: true,
       },
+    }),
+    defineField({
+      name: 'linkedin',
+      title: 'LinkedIn version',
+      description:
+        'The short, punchy LinkedIn post that points to this long-form article.',
+      type: 'object',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({ name: 'url', title: 'LinkedIn post URL', type: 'url' }),
+        defineField({
+          name: 'teaser',
+          title: 'Teaser text',
+          type: 'text',
+          rows: 4,
+        }),
+      ],
+    }),
+    defineField({
+      name: 'originalUrl',
+      title: 'Originally published at',
+      description:
+        'For imported articles: where this first appeared (for example LinkedIn). Leave empty for articles written here.',
+      type: 'url',
     }),
     defineField({
       name: 'body',
@@ -100,10 +167,23 @@ export default defineType({
       ],
     }),
   ],
+  orderings: [
+    {
+      title: 'Published, newest first',
+      name: 'publishedAtDesc',
+      by: [{ field: 'publishedAt', direction: 'desc' }],
+    },
+  ],
   preview: {
     select: {
       title: 'title',
       media: 'image',
+      section: 'section',
+      series: 'series.title',
+    },
+    prepare({ title, media, section, series }) {
+      const parts = [sectionTitle(section) ?? 'No section', series].filter(Boolean)
+      return { title, media, subtitle: parts.join(' · ') }
     },
   },
 })
