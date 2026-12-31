@@ -161,6 +161,16 @@ export default function Page(): JSX.Element {
         </a>
       </section>
 
+      <p className="-mt-6 mb-12 text-sm text-slate-600 dark:text-slate-400">
+        Not sure where AI fits your business?{' '}
+        <Link
+          href="/ai-fit"
+          className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
+        >
+          Take the one-minute quiz
+        </Link>
+      </p>
+
       {mapUrl && yearsUrl && (
         <MapShowcase mapUrl={mapUrl} yearsUrl={yearsUrl} />
       )}
