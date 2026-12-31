@@ -58,7 +58,8 @@ export function MapShowcase({
         </h2>
         <p className="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
           A map of historical events that you can explore by place and by
-          time, with pages for each decade, century, and millennium it covers.
+          time. Compare two dates side by side, browse a page for each decade
+          and century, or find history near where you are.
         </p>
       </div>
 

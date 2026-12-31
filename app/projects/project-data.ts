@@ -76,32 +76,51 @@ export const projects: Project[] = [
     slug: 'historical-map',
     title: 'Historical Map',
     description:
-      'Interactive map of historical events you can explore by place and by year',
+      'Interactive map of historical events you can explore by place, by year, and side by side',
     overview:
-      'Historical Map is an interactive web map for exploring historical events by place and by time. Visitors pan and zoom to find events, move along a timeline, and browse pages that gather the events of each decade, century, and millennium the map covers.',
+      'Historical Map is a web map of historical events. Visitors pan and zoom to find events where they happened, move along a timeline, and compare two dates side by side on synced maps. Every decade, century, and millennium the map covers gets its own page, and readers can search, find events near where they are standing, or subscribe to on-this-day anniversaries in their own calendar. Behind it, a queue-based ingestion service is being built to bring in events from outside sources automatically.',
     features: [
       {
-        title: 'Event Map',
+        title: 'Map and Timeline',
         description:
-          'Pan and zoom to find historical events pinned where they happened.',
+          'Pan and zoom to events pinned where they happened, and move along a timeline to see what fell in each period.',
       },
       {
-        title: 'Timeline',
+        title: 'Compare Two Dates',
         description:
-          'Move through time to see which events fall in each period.',
+          'Two synced maps on one screen, with a list of what changed between the years you pick.',
       },
       {
-        title: 'Year Pages',
+        title: 'Year, Decade, and Century Pages',
         description:
-          'Browse the events of each decade, century, and millennium from one index.',
+          'A page for each period the map covers, with its events on a timeline and a map.',
+      },
+      {
+        title: 'Search and Events Near Me',
+        description:
+          'Search events, places, and years, or find history nearest to where you are. Your location is never stored.',
+      },
+      {
+        title: 'Calendar Feeds and Classroom Lessons',
+        description:
+          'Subscribe to on-this-day anniversaries in your own calendar, or build a lesson with a student link and a printable worksheet.',
+      },
+      {
+        title: 'Map Inside Claude',
+        description:
+          'An MCP app that shows the interactive map inline in a Claude conversation.',
       },
     ],
     techStack: [
       { name: 'TypeScript', category: 'core' },
       { name: 'Next.js', category: 'core' },
       { name: 'OpenLayers', category: 'core' },
-      { name: 'Stadia Maps', category: 'infrastructure' },
+      { name: 'PostgreSQL + PostGIS', category: 'infrastructure' },
+      { name: 'Martin vector tiles', category: 'infrastructure' },
+      { name: 'NestJS + BullMQ', category: 'infrastructure' },
       { name: 'Vercel', category: 'infrastructure' },
+      { name: 'Model Context Protocol', category: 'ai' },
+      { name: 'Playwright', category: 'testing' },
     ],
     githubUrl: 'https://github.com/JamesMcDougallJr/historical-map',
     liveUrl: 'https://historical-map-omega.vercel.app/map',
