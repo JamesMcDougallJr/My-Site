@@ -26,7 +26,7 @@ export default defineType({
       name: 'section',
       title: 'Section',
       description:
-        'Engineering or Personal. Keeps technical writing apart from history, essays and everything else.',
+        'Engineering, History or Personal. Keeps technical writing, history writing and personal essays apart.',
       type: 'string',
       options: {
         list: SECTIONS.map(({ title, value }) => ({ title, value })),

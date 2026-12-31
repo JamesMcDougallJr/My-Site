@@ -1,5 +1,5 @@
 /**
- * One-time setup for the Engineering / Personal split.
+ * One-time setup for the Engineering / History / Personal split.
  *
  * Dry run (prints what it would change, changes nothing):
  *   npx sanity exec scripts/sanity/organize-articles.ts --with-user-token
@@ -11,6 +11,7 @@
  * section, and lists every article (published or draft) still missing one.
  */
 import { getCliClient } from 'sanity/cli'
+import type { SectionValue } from '../../sanity/lib/sections'
 
 const apply = process.argv.includes('--apply')
 const client = getCliClient({ apiVersion: '2024-01-01' })
@@ -19,10 +20,10 @@ const SERIES_ID = 'series-this-past-century'
 
 const assignments: Record<
   string,
-  { section: 'engineering' | 'personal'; series?: string; seriesOrder?: number }
+  { section: SectionValue; series?: string; seriesOrder?: number }
 > = {
-  'this-past-century-intro': { section: 'personal', series: SERIES_ID, seriesOrder: 0 },
-  'this-past-century-theses': { section: 'personal', series: SERIES_ID, seriesOrder: 1 },
+  'this-past-century-intro': { section: 'history', series: SERIES_ID, seriesOrder: 0 },
+  'this-past-century-theses': { section: 'history', series: SERIES_ID, seriesOrder: 1 },
   'getting-started-with-sanity-cms': { section: 'engineering' },
 }
 
@@ -53,7 +54,7 @@ async function main(): Promise<void> {
     _type: 'series',
     title: 'This Past Century',
     slug: { _type: 'slug', current: 'this-past-century' },
-    section: 'personal',
+    section: 'history',
     description:
       'A series on the last 100 to 150 years, through the lens of the inventions that shaped it.',
   })

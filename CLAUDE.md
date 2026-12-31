@@ -37,8 +37,8 @@ npx sanity@latest schema deploy
 - **Sanity Studio**: Embedded at `/studio` route for content editing
 - **Schema**: `sanity/schemas/post.ts` (articles) and `sanity/schemas/series.ts`
   - Post fields: `title`, `slug`, `section`, `series`, `seriesOrder`, `tags`, `publishedAt`, `summary`, `image`, `linkedin` (short LinkedIn version: `url`, `teaser`), `originalUrl`, `body` (Portable Text)
-  - **Sections** (`sanity/lib/sections.ts`): every article is `engineering` or `personal`, so technical and personal writing stay apart. The site holds the long-form version; LinkedIn gets the short, punchy one (`linkedin` field).
-  - **Studio sidebar** (`sanity/studio-structure.ts`): Engineering articles, Personal articles, Needs a section, Series, All articles
+  - **Sections** (`sanity/lib/sections.ts`): every article is `engineering`, `history` or `personal`, so technical, history and personal writing stay apart. The site holds the long-form version; LinkedIn gets the short, punchy one (`linkedin` field).
+  - **Studio sidebar** (`sanity/studio-structure.ts`): Engineering, History and Personal articles, Needs a section, Series, All articles
   - `/blog` groups articles by section; posts without a section show under "Other"
   - One-time setup script: `npx sanity exec scripts/sanity/organize-articles.ts --with-user-token` (dry run; add `-- --apply` to write)
 - **Queries**: GROQ queries in `sanity/lib/queries.ts`
