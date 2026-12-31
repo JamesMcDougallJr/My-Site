@@ -1,11 +1,13 @@
 import { notFound } from 'next/navigation'
 import { sanityFetch, isSanityConfigured } from '@/sanity/sanity.client'
-import { postBySlugQuery, postSlugsQuery } from '@/sanity/lib/queries'
+import { postBySlugQuery, postSlugsQuery, relatedPostsQuery } from '@/sanity/lib/queries'
+import { PostList } from '@/app/components/posts'
+import Link from 'next/link'
 import { BlogPortableText } from '@/app/components/portable-text'
 import { baseUrl } from 'app/sitemap'
 import { siteConfig, ogImageUrl, rssAlternate } from '@/app/lib/seo'
 import type { Metadata } from 'next'
-import type { Post } from '@/sanity/lib/types'
+import type { Post, PostListItem } from '@/sanity/lib/types'
 import { sectionTitle } from '@/sanity/lib/sections'
 
 export const revalidate = 3600
@@ -77,6 +79,14 @@ export default async function Blog({
   if (!post) {
     notFound()
   }
+
+  const related = post.section
+    ? ((await sanityFetch<PostListItem[]>(relatedPostsQuery, {
+        section: post.section,
+        slug: post.slug.current,
+      })) ?? [])
+    : []
+  const relatedSection = sectionTitle(post.section)
 
   return (
     <section className="bg-card border border-slate-200 dark:border-slate-700 rounded-lg p-8 shadow-md">
@@ -164,6 +174,17 @@ export default async function Blog({
             </p>
           )}
         </footer>
+      )}
+      {related.length > 0 && relatedSection && (
+        <aside className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-700" aria-labelledby="keep-reading">
+          <h2 id="keep-reading" className="text-xl font-semibold mb-4 text-slate-900 dark:text-slate-100">
+            More in{' '}
+            <Link href={`/blog/${post.section}`} className="hover:text-primary-color">
+              {relatedSection}
+            </Link>
+          </h2>
+          <PostList posts={related} label={`More ${relatedSection} articles`} />
+        </aside>
       )}
     </section>
   )
