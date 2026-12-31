@@ -2,6 +2,7 @@ import { baseUrl } from 'app/sitemap'
 import { sanityFetch } from '@/sanity/sanity.client'
 import { postsQuery } from '@/sanity/lib/queries'
 import type { PostListItem } from '@/sanity/lib/types'
+import { sectionTitle } from '@/sanity/lib/sections'
 
 export const revalidate = 3600
 
@@ -14,7 +15,11 @@ export async function GET() {
         `<item>
           <title>${escapeXml(post.title)}</title>
           <link>${baseUrl}/blog/${post.slug.current}</link>
-          <description>${escapeXml(post.summary ?? '')}</description>
+          <description>${escapeXml(post.summary ?? '')}</description>${
+            sectionTitle(post.section)
+              ? `\n          <category>${escapeXml(sectionTitle(post.section) ?? '')}</category>`
+              : ''
+          }
           <pubDate>${new Date(post.publishedAt).toUTCString()}</pubDate>
         </item>`
     )

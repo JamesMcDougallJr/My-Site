@@ -1,15 +1,8 @@
 import type { PortableTextBlock, ImageAsset } from 'sanity'
 
-export interface Post {
-  _id: string
+export interface SeriesRef {
   title: string
-  slug: { current: string }
-  publishedAt: string
-  summary: string
-  image?: {
-    asset: ImageAsset
-  }
-  body: PortableTextBlock[]
+  slug: string | null
 }
 
 export interface PostListItem {
@@ -18,4 +11,18 @@ export interface PostListItem {
   slug: { current: string }
   publishedAt: string
   summary: string
+  /** 'engineering' | 'personal'; null until the post is given a section. */
+  section: string | null
+  tags: string[] | null
+  seriesOrder: number | null
+  series: SeriesRef | null
+}
+
+export interface Post extends PostListItem {
+  image?: {
+    asset: ImageAsset
+  }
+  body: PortableTextBlock[]
+  linkedin: { url?: string; teaser?: string } | null
+  originalUrl: string | null
 }
