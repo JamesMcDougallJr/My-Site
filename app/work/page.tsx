@@ -76,7 +76,28 @@ export default function WorkPage(): JSX.Element {
                 {job.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
+                {/* Extra highlights always print; on screen they sit behind a toggle. */}
+                {job.more.map((item) => (
+                  <li key={item} className="hidden print:list-item">
+                    {item}
+                  </li>
+                ))}
               </ul>
+              {job.more.length > 0 && (
+                <details className="group mt-3 print:hidden">
+                  <summary className="cursor-pointer list-none text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">
+                    <span className="group-open:hidden">
+                      Show {job.more.length} more
+                    </span>
+                    <span className="hidden group-open:inline">Show less</span>
+                  </summary>
+                  <ul className="list-disc pl-5 space-y-2 mt-2 text-slate-600 dark:text-slate-400">
+                    {job.more.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </li>
           ))}
         </ol>
