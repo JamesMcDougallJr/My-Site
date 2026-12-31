@@ -8,29 +8,29 @@ const MAX_YEAR = 2000
 // Decorative pins for the illustration. They are not real events: the live
 // map holds those, and this preview only shows how browsing by year feels.
 const pins: { x: number; y: number; year: number }[] = [
-  { x: 118, y: 92, year: 1066 },
-  { x: 302, y: 84, year: 1215 },
-  { x: 448, y: 120, year: 1271 },
-  { x: 334, y: 158, year: 1347 },
-  { x: 196, y: 196, year: 1492 },
-  { x: 404, y: 76, year: 1520 },
-  { x: 268, y: 116, year: 1648 },
-  { x: 146, y: 140, year: 1776 },
-  { x: 488, y: 172, year: 1815 },
-  { x: 98, y: 118, year: 1863 },
-  { x: 362, y: 214, year: 1885 },
-  { x: 252, y: 70, year: 1914 },
-  { x: 430, y: 150, year: 1945 },
-  { x: 178, y: 104, year: 1969 },
-  { x: 318, y: 132, year: 1989 },
+  { x: 118, y: 41, year: 1066 },
+  { x: 302, y: 33, year: 1215 },
+  { x: 448, y: 68, year: 1271 },
+  { x: 334, y: 104, year: 1347 },
+  { x: 196, y: 140, year: 1492 },
+  { x: 404, y: 26, year: 1520 },
+  { x: 268, y: 64, year: 1648 },
+  { x: 146, y: 86, year: 1776 },
+  { x: 488, y: 117, year: 1815 },
+  { x: 98, y: 66, year: 1863 },
+  { x: 362, y: 157, year: 1885 },
+  { x: 252, y: 20, year: 1914 },
+  { x: 430, y: 96, year: 1945 },
+  { x: 178, y: 52, year: 1969 },
+  { x: 318, y: 79, year: 1989 },
 ]
 
 // A soft field of dots stands in for land, so the drawing reads as a map.
 const dots: { x: number; y: number }[] = []
-for (let row = 0; row < 14; row++) {
+for (let row = 0; row < 11; row++) {
   for (let col = 0; col < 30; col++) {
     const x = 20 + col * 19
-    const y = 30 + row * 17
+    const y = 22 + row * 16
     const wave = Math.sin(col * 0.55 + row * 0.3) + Math.cos(row * 0.8 - col * 0.2)
     if (wave > -0.2) dots.push({ x, y })
   }
@@ -64,7 +64,7 @@ export function MapShowcase({
 
       <div className="px-6 pt-4">
         <svg
-          viewBox="0 0 600 270"
+          viewBox="0 0 600 200"
           className="w-full h-auto rounded-xl bg-slate-900"
           role="img"
           aria-label={`Illustration of the map with ${shown} pins showing up to the year ${year}`}
@@ -105,10 +105,10 @@ export function MapShowcase({
           })}
           <text
             x={580}
-            y={252}
+            y={188}
             textAnchor="end"
             className="fill-slate-300 font-mono"
-            fontSize={28}
+            fontSize={24}
           >
             {year}
           </text>
