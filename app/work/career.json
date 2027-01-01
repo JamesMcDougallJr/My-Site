@@ -88,8 +88,10 @@
         "Developed mobile-adaptive React components plus a Backend-for-Frontend architecture and GraphQL for maximum component reuse"
       ],
       "logo": {
-        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/0d90411fee3371a1d9664f1c5064475a6c16260e-2400x1260.webp?rect=922,320,560,560&w=96&h=96&fm=png",
+        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/0d90411fee3371a1d9664f1c5064475a6c16260e-2400x1260.webp?rect=920,440,560,320&w=120&fm=png",
         "alt": "8am logo",
+        "background": "#ffffff",
+        "padding": true,
         "source": "https://www.8am.com"
       }
     },
