@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { siteConfig, pageMetadata } from '../lib/seo'
 import career from './career.json'
 import { CareerTimeline } from './career-timeline'
+import { CompanyLogo } from './company-logo'
 import { PrintButton } from './print-button'
 
 function jobId(company: string): string {
@@ -66,6 +67,7 @@ export default function WorkPage(): JSX.Element {
             start: job.start,
             end: job.end,
             summary: job.summary,
+            logo: job.logo,
           }))}
         />
         <ol className="space-y-10">
@@ -75,17 +77,22 @@ export default function WorkPage(): JSX.Element {
               id={jobId(job.company)}
               className="scroll-mt-24 border-l-2 border-slate-200 dark:border-slate-700 pl-6"
             >
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                  {job.company}
-                </h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 flex-shrink-0">
-                  {job.start} – {job.end ?? 'present'}
-                </p>
+              <div className="flex items-start gap-3 mb-1">
+                <CompanyLogo company={job.company} logo={job.logo} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                    <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                      {job.company}
+                    </h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 flex-shrink-0">
+                      {job.start} – {job.end ?? 'present'}
+                    </p>
+                  </div>
+                  <p className="font-medium text-slate-700 dark:text-slate-300">
+                    {job.title}
+                  </p>
+                </div>
               </div>
-              <p className="font-medium text-slate-700 dark:text-slate-300">
-                {job.title}
-              </p>
               <p className="text-slate-600 dark:text-slate-400 mb-3">
                 {job.summary}
               </p>

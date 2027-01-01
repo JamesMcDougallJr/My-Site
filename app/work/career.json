@@ -20,7 +20,12 @@
         "Run personal research agents that investigate technical questions, monitor sources, and produce briefings, looped with building agents so findings turn into scoped build tasks",
         "Ship multiple PRs a day in a TypeScript, Prisma, and GraphQL stack, with eval and invariant checks gating what merges",
         "Build internal eval tooling and automated code review to help a small team ship faster"
-      ]
+      ],
+      "logo": {
+        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/ddcf68877c72f501cc6f788ec2d38fd732492ee8-180x180.png?w=96&h=96",
+        "alt": "Realm Alliance logo",
+        "source": "https://realmalliance.com"
+      }
     },
     {
       "company": "GA Intelligence",
@@ -40,7 +45,14 @@
         "Created an internal skill plugins marketplace for sharing code-reviewed LLM skills across teams",
         "Rapidly prototyped replacement applications that reproduced core legacy functionality while significantly improving performance, modularity, and developer velocity",
         "Designed custom LLM harnesses using Docker + Goose, adhering to strict networking and data privacy requirements"
-      ]
+      ],
+      "logo": {
+        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/85df1e2f09f1d368354565766d5b1ca4d6b8a475-337x52.png?rect=0,0,52,52&w=96&h=96",
+        "alt": "General Atomics Intelligence logo",
+        "background": "#0b1f3a",
+        "padding": true,
+        "source": "https://www.ga-intelligence.com"
+      }
     },
     {
       "company": "Care.com",
@@ -53,7 +65,12 @@
         "Debugged and resolved payment-processing issues, ensuring reliability of a Stripe integration processing $40 million annually",
         "Designed and implemented GraphQL queries and mutations to streamline the purchasing flow, integrating payment methods and checkout functionality"
       ],
-      "more": []
+      "more": [],
+      "logo": {
+        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/2c232a5639339eabb25cbdf59f8cb25ab5c36681-180x180.png?w=96&h=96",
+        "alt": "Care.com logo",
+        "source": "https://www.care.com"
+      }
     },
     {
       "company": "8am / Affinipay (MyCase)",
@@ -69,7 +86,14 @@
       "more": [
         "Beat 4th-quarter revenue projections by releasing two well-integrated major upgrades within the first year of onboarding",
         "Developed mobile-adaptive React components plus a Backend-for-Frontend architecture and GraphQL for maximum component reuse"
-      ]
+      ],
+      "logo": {
+        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/0d90411fee3371a1d9664f1c5064475a6c16260e-2400x1260.webp?rect=920,440,560,320&w=120&fm=png",
+        "alt": "8am logo",
+        "background": "#ffffff",
+        "padding": true,
+        "source": "https://www.8am.com"
+      }
     },
     {
       "company": "LPL Financial",
@@ -81,7 +105,15 @@
       "highlights": [
         "Reliably processed 300+ documents daily for 22,000 advisors via a long-running business process built with Step Functions and Java Spring Lambdas"
       ],
-      "more": []
+      "more": [],
+      "logo": {
+        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/f2ac0cf0ea8db3efa355aa048ad6ac4091d49e57-504x64.svg",
+        "alt": "LPL Financial logo",
+        "background": "#ffffff",
+        "padding": true,
+        "cropLeft": true,
+        "source": "https://www.lpl.com"
+      }
     }
   ],
   "education": {
