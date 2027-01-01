@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { CompanyLogo, type CompanyLogoData } from './company-logo'
 
 export interface TimelineJob {
   id: string
@@ -9,6 +10,7 @@ export interface TimelineJob {
   start: string
   end: string | null
   summary: string
+  logo?: CompanyLogoData
 }
 
 const MONTHS = [
@@ -135,16 +137,21 @@ export function CareerTimeline({ jobs }: { jobs: TimelineJob[] }): JSX.Element |
       </div>
       {selected && (
         <div className="mt-3 rounded-lg border border-slate-200 dark:border-slate-700 p-4" aria-live="polite">
-          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-            <p className="font-semibold text-slate-900 dark:text-slate-100">
-              {selected.job.company}
-            </p>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              {selected.job.start} – {selected.job.end ?? 'present'}
-              {length ? ` · ${length}` : ''}
-            </p>
+          <div className="flex items-start gap-3">
+            <CompanyLogo company={selected.job.company} logo={selected.job.logo} size="sm" />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                <p className="font-semibold text-slate-900 dark:text-slate-100">
+                  {selected.job.company}
+                </p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">
+                  {selected.job.start} – {selected.job.end ?? 'present'}
+                  {length ? ` · ${length}` : ''}
+                </p>
+              </div>
+              <p className="text-sm text-slate-700 dark:text-slate-300">{selected.job.title}</p>
+            </div>
           </div>
-          <p className="text-sm text-slate-700 dark:text-slate-300">{selected.job.title}</p>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{selected.job.summary}</p>
         </div>
       )}
