@@ -22,7 +22,7 @@
         "Build internal eval tooling and automated code review to help a small team ship faster"
       ],
       "logo": {
-        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/1deae79be46a290b17c38498aef126f144e81d21-512x512.jpg?w=96&h=96&fm=png",
+        "src": "https://cdn.sanity.io/images/1ypq8s5z/production/1deae79be46a290b17c38498aef126f144e81d21-512x512.jpg?rect=56,56,400,400&w=96&h=96&fm=png",
         "alt": "Realm Alliance logo",
         "background": "#ffffff",
         "source": "https://apps.apple.com/us/app/realm-alliance/id6749962884"
